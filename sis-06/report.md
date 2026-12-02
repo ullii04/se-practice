@@ -125,8 +125,8 @@ How each part of the contract (§2.3) is configured in the builder.
 | Part | How I configured it |
 | --- | --- |
 | Inputs | A4 text or whole page count, B4 mode, C4 checkbox. |
-| Rules | |
-| Outputs | |
+| Rules | D4 validates before checking the card; E4 calculates the total. |
+| Outputs | D4 status, E4 total in cents, F4 message. |
 | Sample data | Rows 5–13 exercise T1–T8, with two rows for T7. |
 | Expressions | Exact formulas pasted from D4:F4 below. |
 
@@ -161,14 +161,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | 10, mono, true | quoted / 120 |  |  |  |  |
-| T2 | normal | 4, color, true | quoted / 140 |  |  |  |  |
-| T3 | boundary | 1, color, true | quoted / 35 |  |  |  |  |
-| T4 | boundary | 100, mono, true | quoted / 1200 |  |  |  |  |
-| T5 | invalid | 0, mono, true | invalid_input / blank |  |  |  |  |
-| T6 | invalid | 1.5, color, true | invalid_input / blank |  |  |  |  |
-| T7 | repeated | 10, mono, true (twice) | quoted / 120 on both checks |  |  |  |  |
-| T8 | error | 10, mono, false | rate_unavailable / blank |  |  |  |  |
+ | T1 | normal | 10, mono, true | quoted / 120 | quoted · 120 · Quote calculated. | PASS | quoted · 120 · Quote calculated. | PASS | 
+ | T2 | normal | 4, color, true | quoted / 140 | quoted · 140 · Quote calculated. | PASS | quoted · 140 · Quote calculated. | PASS | 
+ | T3 | boundary | 1, color, true | quoted / 35 | quoted · 35 · Quote calculated. | PASS | quoted · 35 · Quote calculated. | PASS | 
+ | T4 | boundary | 100, mono, true | quoted / 1200 | quoted · 1200 · Quote calculated. | PASS | quoted · 1200 · Quote calculated. | PASS | 
+ | T5 | invalid | 0, mono, true | invalid_input / blank | invalid_input · — · Enter 1–100 pages and select a print mode. | PASS | invalid_input · — · Enter 1–100 pages and select a print mode. | PASS | 
+ | T6 | invalid | 1.5, color, true | invalid_input / blank | invalid_input · — · Enter 1–100 pages and select a print mode. | PASS | invalid_input · — · Enter 1–100 pages and select a print mode. | PASS | 
+ | T7 | repeated | 10, mono, true (twice) | quoted / 120 on both checks | quoted · 120 · Quote calculated. (twice) | PASS | quoted · 120 · Quote calculated. (twice) | PASS | 
+ | T8 | error | 10, mono, false | rate_unavailable / blank | rate_unavailable · — · The rate card is unavailable. Try again later. | PASS | rate_unavailable · — · The rate card is unavailable. Try again later. | PASS | 
 
 ---
 
