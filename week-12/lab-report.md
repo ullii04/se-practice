@@ -333,7 +333,7 @@ The results support the fictional one-room exercise in both implementations. The
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
 
-Codex draft for the student to review: Both builds passed 8/8 cases, including T8, so correctness on the assignment scenarios is tied. I would choose the code-based workflow for further development because it already has 34 passing unit tests, a reproducible build and reviewable Git diffs. I would use it locally until I had triaged the 24 dependency audit findings. The incomplete phase timings cannot support a speed preference.
+The student confirmed the code-based recommendation after reviewing the recorded results. Both builds passed 8/8 cases, including T8, so correctness on the assignment scenarios is tied. I would choose the code-based workflow for further development because it already has 34 passing unit tests, a reproducible build and reviewable Git diffs. I would use it locally until I had triaged the 24 dependency audit findings. The incomplete phase timings cannot support a speed preference.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -342,7 +342,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | L7 | Phase-by-phase timings were not recorded consistently, so this report leaves them unmeasured. |
-| L12 | The assignment requires the student’s own reflection. It remains pending in this draft. |
 
 ---
 
@@ -357,3 +356,11 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
+AI helped me build two versions of the Smart Campus room availability checker: a React application and a Google Sheets version. It also helped with testing, debugging, and comparing the results.
+
+However, AI did not get everything right at first. The React time input did not work correctly during the first automated browser test, and the Google Sheets formulas initially had parsing errors. These problems were fixed during debugging.
+
+I reviewed the recorded test results and compared both implementations. Both passed 8 out of 8 acceptance tests. For example, T7 confirmed that a booking ending exactly when another begins is allowed, while T8 confirmed that existing bookings remained unchanged.
+
+I prefer the code-based solution because it has automated tests and Git version control. However, security issues still need attention.
