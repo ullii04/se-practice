@@ -21,11 +21,11 @@ counts:
 decision:
   recommended: code-based
 checker:
-  pass: 16
-  fail: 2
+  pass: 17
+  fail: 1
   error: 0
-  commit: 816fe73
-  known_fails: [L7, L12]
+  commit: 58f9f21
+  known_fails: [L7]
 review_findings:
   - 'T7: both runtimes allowed an interval touching the start of B2.'
   - 'T8: both runtimes preserved exactly the two fixed bookings.'
