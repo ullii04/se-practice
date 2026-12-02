@@ -331,9 +331,9 @@ The results support the fictional one-room exercise in both implementations. The
 
 **Recommended:** code-based
 
-Codex draft for the student to review: Both builds passed 8/8 cases, including T8, so correctness on the assignment scenarios is tied. I would choose the code-based workflow for further development because it already has 34 passing unit tests, a reproducible build and reviewable Git diffs. I would use it locally until I had triaged the 24 dependency audit findings. The incomplete phase timings cannot support a speed preference.
-
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+
+Codex draft for the student to review: Both builds passed 8/8 cases, including T8, so correctness on the assignment scenarios is tied. I would choose the code-based workflow for further development because it already has 34 passing unit tests, a reproducible build and reviewable Git diffs. I would use it locally until I had triaged the 24 dependency audit findings. The incomplete phase timings cannot support a speed preference.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
