@@ -4,8 +4,8 @@ import { rooms as sampleRooms } from '@/lib/sampleData';
 import { availabilityReason } from './booking';
 import ExplanationPanel from './components/ExplanationPanel';
 import type { ExplanationInput } from './explain';
-import { checkAvailability } from '@/lib/validation';
-import { minutesToLabel, CURRENT_TIME } from '@/lib/format';
+import { checkAvailability, parseTimeToMinutes, parseDuration } from '@/lib/validation';
+import { minutesToLabel } from '@/lib/format';
 import type { AvailabilityResult } from '@/lib/types';
 import RoomList from '@/components/RoomList';
 import Timeline from '@/components/Timeline';
@@ -15,56 +15,50 @@ function App() {
   const [rooms, setRooms] = useState(sampleRooms);
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(sampleRooms[0].id);
   const [startStr, setStartStr] = useState('');
-  const [endStr, setEndStr] = useState('');
+  const [duration, setDuration] = useState('');
+  const [now, setNow] = useState('09:00');
+  const [reasonCode, setReasonCode] = useState<ReturnType<typeof availabilityReason>>();
   const [result, setResult] = useState<AvailabilityResult | null>(null);
 
   const [explanationInput, setExplanationInput] = useState<ExplanationInput>();
 
   function clearResult() {
     setResult(null);
+    setReasonCode(undefined);
     setExplanationInput(undefined);
   }
 
   const selectedRoom = rooms.find((r) => r.id === selectedRoomId) ?? null;
 
-  function parseTimeToMinutes(value: string): number | null {
-    const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
-    if (!match) return null;
-    const h = parseInt(match[1], 10);
-    const m = parseInt(match[2], 10);
-    if (h < 0 || h > 23 || m < 0 || m > 59) return null;
-    return h * 60 + m;
-  }
-
-  const candidateStart = startStr ? parseTimeToMinutes(startStr) : null;
-  const candidateEnd = endStr ? parseTimeToMinutes(endStr) : null;
+  const candidateStart = parseTimeToMinutes(startStr);
+  const minutes = parseDuration(duration);
+  const candidateEnd = candidateStart !== null && minutes !== null && candidateStart + minutes <= 1440
+    ? candidateStart + minutes : null;
 
   function handleCheck() {
     setExplanationInput(undefined);
-    if (!selectedRoom) {
-      setResult({ available: false, reason: 'Please select a room.' });
+    if (!selectedRoom) return;
+    const currentTime = parseTimeToMinutes(now);
+    if (candidateStart === null || candidateEnd === null || currentTime === null) {
+      setReasonCode('invalid_time');
+      setResult({ available: false, reason: 'Enter valid times and a positive whole-minute duration that ends by midnight.' });
       return;
     }
-    const s = parseTimeToMinutes(startStr);
-    const e = parseTimeToMinutes(endStr);
-    if (s === null || e === null) {
-      setResult({ available: false, reason: 'Please enter valid times in HH:MM format.' });
-      return;
-    }
-    const decision = checkAvailability(selectedRoom, s, e, CURRENT_TIME);
+    const request = { start: candidateStart, end: candidateEnd, now: currentTime, blocked: selectedRoom.blocked, bookings: selectedRoom.bookings };
+    const code = availabilityReason(request);
+    const decision = checkAvailability(selectedRoom, request.start, request.end, request.now);
+    setReasonCode(code);
     setResult(decision);
     setExplanationInput({
-      roomLabel: selectedRoom.name, start: minutesToLabel(s), end: minutesToLabel(e),
-      isAvailable: decision.available,
-      reasonCode: availabilityReason({
-        start: s, end: e, now: CURRENT_TIME, blocked: selectedRoom.blocked, bookings: selectedRoom.bookings,
-      }),
+      roomLabel: selectedRoom.name, start: minutesToLabel(request.start), end: minutesToLabel(request.end),
+      isAvailable: decision.available, reasonCode: code,
     });
   }
 
   function handleReset() {
     setStartStr('');
-    setEndStr('');
+    setDuration('');
+    setNow('09:00');
     clearResult();
   }
 
@@ -86,7 +80,7 @@ function App() {
             <div>
               <h1 className="text-xl font-bold text-slate-900">Smart Campus Room Availability</h1>
               <p className="text-sm text-slate-500">
-                Current time: {minutesToLabel(CURRENT_TIME)} · Check if a room is free
+                Current time: {now} · Check if a room is free
               </p>
             </div>
           </div>
@@ -109,11 +103,11 @@ function App() {
               </h2>
               <div className="grid gap-4 sm:grid-cols-3 sm:items-end">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">
+                  <label htmlFor="start" className="mb-1 block text-sm font-medium text-slate-700">
                     Start time
                   </label>
                   <input
-                    type="time"
+                    type="text" id="start" name="start"
                     value={startStr}
                     onChange={(e) => { setStartStr(e.target.value); clearResult(); }}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-200"
@@ -121,16 +115,21 @@ function App() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-700">
-                    End time
+                  <label htmlFor="durationMinutes" className="mb-1 block text-sm font-medium text-slate-700">
+                    Duration (minutes)
                   </label>
                   <input
-                    type="time"
-                    value={endStr}
-                    onChange={(e) => { setEndStr(e.target.value); clearResult(); }}
+                    type="text" inputMode="numeric" id="durationMinutes" name="durationMinutes"
+                    value={duration}
+                    onChange={(e) => { setDuration(e.target.value); clearResult(); }}
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-200"
-                    placeholder="HH:MM"
                   />
+                </div>
+                <div>
+                  <label htmlFor="now" className="mb-1 block text-sm font-medium text-slate-700">Current time</label>
+                  <input type="text" id="now" name="now" value={now}
+                    onChange={(e) => { setNow(e.target.value); clearResult(); }}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900" />
                 </div>
                 <div className="flex gap-2">
                   <button
@@ -149,7 +148,7 @@ function App() {
               </div>
               <p className="mt-3 text-xs text-slate-400">
                 Times are in 24-hour format. Max booking length is 120 minutes. Start must be after
-                the current time ({minutesToLabel(CURRENT_TIME)}).
+                the current time.
               </p>
             </section>
 
@@ -160,7 +159,12 @@ function App() {
               available={result?.available ?? null}
             />
 
-            {result && <ResultBanner result={result} />}
+            {result && (
+              <section aria-live="polite" className="space-y-2">
+                <ResultBanner result={result} />
+                <p className="break-words text-sm text-slate-700">isAvailable: {String(result.available)} · reasonCode: {reasonCode}</p>
+              </section>
+            )}
             {explanationInput && (
               <ExplanationPanel
                 key={JSON.stringify(explanationInput)}

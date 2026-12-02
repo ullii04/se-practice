@@ -1,0 +1,46 @@
+[
+  [
+    "T1",
+    "Available\n\nThis time slot is open and can be booked.\n\nisAvailable: true · reasonCode: available"
+  ],
+  [
+    "T2",
+    "Unavailable\n\nThe selected time overlaps an existing booking.\n\nisAvailable: false · reasonCode: overlap"
+  ],
+  [
+    "T3",
+    "Unavailable\n\nThis room is currently blocked and cannot be booked.\n\nisAvailable: false · reasonCode: room_blocked"
+  ],
+  [
+    "T4",
+    "Unavailable\n\nEnter valid times and a positive whole-minute duration that ends by midnight.\n\nisAvailable: false · reasonCode: invalid_time"
+  ],
+  [
+    "T5",
+    "Unavailable\n\nBookings cannot be longer than 120 minutes.\n\nisAvailable: false · reasonCode: too_long"
+  ],
+  [
+    "T6",
+    "Unavailable\n\nStart time must be after the current time.\n\nisAvailable: false · reasonCode: past_time"
+  ],
+  [
+    "T7",
+    "Available\n\nThis time slot is open and can be booked.\n\nisAvailable: true · reasonCode: available"
+  ],
+  [
+    "abc",
+    "Unavailable\n\nEnter valid times and a positive whole-minute duration that ends by midnight.\n\nisAvailable: false · reasonCode: invalid_time"
+  ],
+  [
+    "negative",
+    "Unavailable\n\nEnter valid times and a positive whole-minute duration that ends by midnight.\n\nisAvailable: false · reasonCode: invalid_time"
+  ],
+  [
+    "markup",
+    "Unavailable\n\nEnter valid times and a positive whole-minute duration that ends by midnight.\n\nisAvailable: false · reasonCode: invalid_time"
+  ],
+  [
+    "T8",
+    "10:00 – 11:00 · B1\n14:00 – 15:00 · B2"
+  ]
+]
