@@ -1,0 +1,105 @@
+{
+  "range": "Sheet1!A4:G14",
+  "majorDimension": "ROWS",
+  "values": [
+    [
+      "10",
+      "mono",
+      "TRUE",
+      "quoted",
+      "120",
+      "Quote calculated.",
+      "Demo"
+    ],
+    [
+      "10",
+      "mono",
+      "TRUE",
+      "quoted",
+      "120",
+      "Quote calculated.",
+      "T1"
+    ],
+    [
+      "4",
+      "color",
+      "TRUE",
+      "quoted",
+      "140",
+      "Quote calculated.",
+      "T2"
+    ],
+    [
+      "1",
+      "color",
+      "TRUE",
+      "quoted",
+      "35",
+      "Quote calculated.",
+      "T3"
+    ],
+    [
+      "100",
+      "mono",
+      "TRUE",
+      "quoted",
+      "1200",
+      "Quote calculated.",
+      "T4"
+    ],
+    [
+      "0",
+      "mono",
+      "TRUE",
+      "invalid_input",
+      "",
+      "Enter 1–100 pages and select a print mode.",
+      "T5"
+    ],
+    [
+      "1.5",
+      "color",
+      "TRUE",
+      "invalid_input",
+      "",
+      "Enter 1–100 pages and select a print mode.",
+      "T6"
+    ],
+    [
+      "10",
+      "mono",
+      "TRUE",
+      "quoted",
+      "120",
+      "Quote calculated.",
+      "T7a"
+    ],
+    [
+      "10",
+      "mono",
+      "TRUE",
+      "quoted",
+      "120",
+      "Quote calculated.",
+      "T7b"
+    ],
+    [
+      "10",
+      "mono",
+      "FALSE",
+      "rate_unavailable",
+      "",
+      "The rate card is unavailable. Try again later.",
+      "T8"
+    ],
+    [
+      "<b>",
+      "mono",
+      "TRUE",
+      "invalid_input",
+      "",
+      "Enter 1–100 pages and select a print mode.",
+      "DAST"
+    ]
+  ]
+}

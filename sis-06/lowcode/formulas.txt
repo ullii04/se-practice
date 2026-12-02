@@ -1,0 +1,3 @@
+=IF(OR(NOT(REGEXMATCH(TO_TEXT(A4),"^([1-9][0-9]?|100)$")),NOT(OR(EXACT(B4,"mono"),EXACT(B4,"color"))),NOT(ISLOGICAL(C4))),"invalid_input",IF(C4,"quoted","rate_unavailable"))
+=IF(D4="quoted",VALUE(A4)*IF(B4="mono",12,35),"")
+=SWITCH(D4,"quoted","Quote calculated.","invalid_input","Enter 1–100 pages and select a print mode.","The rate card is unavailable. Try again later.")

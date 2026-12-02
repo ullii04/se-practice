@@ -54,8 +54,8 @@ and one `failure`.
 | Part | Specification |
 | --- | --- |
 | Inputs (types, allowed ranges) | pages: text matching 1–100 without leading zeros; mode: mono or color; rateCardReady: boolean. |
-| Outputs | status: quoted, invalid_input, or rate_unavailable; totalCents: integer or blank; message: plain text. |
-| Rules | Validate first. Then if the rate card is unavailable return rate_unavailable. Otherwise multiply pages by 12 cents (mono) or 35 cents (color). No writes. |
+| Outputs | D4 status, E4 cents, F4 message. |
+| Rules | D4 validates, then checks card state. E4 applies fixed rates. |
 | Error feedback | invalid_input: Enter 1–100 pages and select a print mode. rate_unavailable: The rate card is unavailable. Try again later. |
 
 Example data, at least three rows:
@@ -76,21 +76,23 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | code/validation.mjs | Validates page count and mode. |
+| Core logic | code/quote.mjs | Returns integer cents or a failure status. |
+| User-facing output | code/ui.mjs | Renders a fixed message using textContent. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+python3 -m http.server 4206 --bind 127.0.0.1
 ```
 
 ### 3.3 Demonstration
 
 <!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+
+`evidence/code-quote.png` shows a 120-cent browser quote.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -99,9 +101,9 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | User supplied the SIS 06 two-build brief. | Preserve a shared contract and actual observations. |
+| 2 | decision | Codex chose a dependency-free quote calculator. | The same fixed rates work in a visual sheet. |
+| 3 | edit | Separated quote logic and rendered fixed feedback as text. | Keep arithmetic and presentation testable separately. |
 
 ---
 
@@ -111,10 +113,10 @@ The commands, exactly as in `code/README.md`:
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Google Sheets |
+| Plan (`free` and its name) | free Google Sheets features |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | formulas.txt |
 
 ### 4.2 Configuration
 
@@ -122,22 +124,32 @@ How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
+| Inputs | A4 text or whole page count, B4 mode, C4 checkbox. |
 | Rules | |
 | Outputs | |
-| Sample data | |
-| Expressions | |
+| Sample data | Rows 5–13 exercise T1–T8, with two rows for T7. |
+| Expressions | Exact formulas pasted from D4:F4 below. |
+
+`evidence/lowcode-quote.png` shows the running worksheet.
+
+```text
+=IF(OR(NOT(REGEXMATCH(TO_TEXT(A4),"^([1-9][0-9]?|100)$")),NOT(OR(EXACT(B4,"mono"),EXACT(B4,"color"))),NOT(ISLOGICAL(C4))),"invalid_input",IF(C4,"quoted","rate_unavailable"))
+=IF(D4="quoted",VALUE(A4)*IF(B4="mono",12,35),"")
+=SWITCH(D4,"quoted","Quote calculated.","invalid_input","Enter 1–100 pages and select a print mode.","The rate card is unavailable. Try again later.")
+```
 
 ### 4.3 Restrictions and workarounds
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| Grid editors can change formula cells. | Keep file private for this exercise and record checked formulas in Git. |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
+
+None. The unavailable-rate state is a real contract input and the workbook calculated the error from that input.
 
 ---
 
@@ -238,10 +250,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | Fictional price rates and accuracy of displayed quotes. |
+| Trust boundaries | Browser form or editable worksheet input enters deterministic rules. |
+| Attack surfaces | Page form and editable workbook cells. |
+| Likely misuse | Wrong page count or unauthorized changing of formula cells if the Sheet is shared. |
 
 ### 7.2 Inspection
 
@@ -249,24 +261,26 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | Compared observed invalid and error cases. | ok | T5, T6 and T8 returned no total in both builds. |
+| Injection or XSS | Reviewed text sinks and checked literal markup in own builds. | ok | Both returned invalid_input; app renders fixed text. |
+| Permissions | Reviewed local server and worksheet editors. | issue | Loopback server. Sheet inputs and formula cells use the same editor permissions. |
+| Public sharing | Created a private Sheet and bound code to loopback. | ok | No public sharing was enabled during setup. |
+| Secrets | Reviewed tracked app and formula files. | ok | Only fictional rates and static local modules. |
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Inspect source without executing it. | Read DOM output and validation code. | No HTML sink for user input; browser sends text to validation. |
+| DAST | Check behavior of running software. | Ran literal markup on both owned implementations. | Both returned invalid_input and no total. |
+| SCA | Inventory third-party dependencies and check advisories. | Checked application imports, browser resources and package manifests. | No project packages or external scripts; hosted Sheets updates are managed by Google. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
 <!-- At least 30 words: what the coding assistant could read, run and change, and where text a
      user types could reach a model as instructions. Write below this line -->
+
+Codex edited the worktree, ran local commands, and configured the private workbook with the connected account. The application passes no form values to a model. During review, treat source comments and worksheet inputs as data, provide a read-only snapshot, and keep write, publishing and permission tools out of the review.
 
 ---
 
@@ -276,10 +290,10 @@ The re-test (the real output, or the T-cases run again and their results):
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | Not fully timed | Not fully timed |
+| Implementation | Not fully timed | Not fully timed |
+| Debugging | Not fully timed | Not fully timed |
+| Testing | Not fully timed | Not fully timed |
 
 ### 8.2 Comparison matrix
 
@@ -287,18 +301,20 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 8/8 | Runtime evidence in §5. |
+| Customization | Custom browser form | Editable cell grid | Both screenshots. |
+| Maintainability | Separate modules | Three formulas with relative row references | Source and formulas.txt. |
+| Security controls | Loopback and plain text results | Account permissions and formula validation | §7.2. |
+| Portability / versioning | Git and local static server | Formula snapshot in Git and workbook history | code/README.md and formulas.txt. |
+| Cost | No purchases | Free Sheets features | No hosting cost measured. |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+
+Draft for student review: Both builds delivered 8/8 acceptance results. For a shared print desk I would choose the small code version because its rule, validation and output changes are visible in Git and the calculation runs offline. The Sheet is convenient for inspection but editors can overwrite its rate formulas. No speed advantage is claimed.
 
 ---
 
@@ -310,17 +326,19 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 | --- | --- |
 | Confirmed defects | |
 | Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Remaining limitations | One job per check, no persistence or external rate source. |
+| Residual security risks | Sheet editors can change the formulas and rate constants. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
 <!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
      Then at least 30 words: why, naming the findings or test cases it rests on. -->
 
 <!-- Write your justification below this line -->
+
+Draft for student review: Limit use to the local fictional demo. T5 and T6 reject invalid inputs and T8 returns an explicit unavailable status with no total. Before wider use, complete the read-only review and verify the limits of editor access.
 
 ---
 
@@ -334,7 +352,7 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 <!-- Write your reflection below this line -->
 
-**Next improvement:**
+**Next improvement:** Add an automated check for exact quote parity when the fictional rate policy changes.
 
 ---
 
