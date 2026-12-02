@@ -1,0 +1,44 @@
+schema: 1
+assignment: sis-06
+student:
+  name: Elshibai Ulzhalgas
+  student_id: 24B031019
+  group: "Monday 16:00-19:00"
+  github: ullii04
+assistant:
+  tool: Codex
+  model: not displayed
+app:
+  name: Print Desk Quote
+  language: javascript
+  lowcode_platform: Google Sheets
+  starting_version: new
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 6
+  findings_confirmed: 5
+  fixes: 2
+  exchanges: 2
+decision:
+  selected: code-based
+  release: ready-with-conditions
+checker:
+  pass: 21
+  fail: 1
+  error: 0
+  commit: 51b951c
+  known_fails: [L13]
+review_findings:
+  - 'Finding 1: the string false previously reached the quote branch and is now rejected.'
+  - 'Finding 2: numeric and array page inputs are now rejected by the type guard.'
+  - 'T8: both builds returned rate_unavailable with no total.'
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: no
+  ai_usage_disclosed: yes

@@ -1,0 +1,22 @@
+diff --git a/sis-06/code/quote.mjs b/sis-06/code/quote.mjs
+index d2b0eec..dcf6db4 100644
+--- a/sis-06/code/quote.mjs
++++ b/sis-06/code/quote.mjs
+@@ -1,7 +1,7 @@
+ import { validRequest } from './validation.mjs';
+ 
+ export function quote(pages, mode, rateCardReady) {
+-  if (!validRequest(pages, mode)) return { status: 'invalid_input', totalCents: null };
++  if (!validRequest(pages, mode) || typeof rateCardReady !== 'boolean') return { status: 'invalid_input', totalCents: null };
+   if (!rateCardReady) return { status: 'rate_unavailable', totalCents: null };
+   return { status: 'quoted', totalCents: Number(pages) * (mode === 'mono' ? 12 : 35) };
+ }
+diff --git a/sis-06/code/validation.mjs b/sis-06/code/validation.mjs
+index aabb008..b885317 100644
+--- a/sis-06/code/validation.mjs
++++ b/sis-06/code/validation.mjs
+@@ -1,3 +1,3 @@
+ export function validRequest(pages, mode) {
+-  return /^(?:[1-9][0-9]?|100)$/.test(pages) && (mode === 'mono' || mode === 'color');
++  return typeof pages === 'string' && /^(?:[1-9][0-9]?|100)$/.test(pages) && (mode === 'mono' || mode === 'color');
+ }
