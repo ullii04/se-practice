@@ -379,7 +379,7 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
 
-Draft for student review: Both builds delivered 8/8 acceptance results. For a shared print desk I would choose the small code version because its rule, validation and output changes are visible in Git and the calculation runs offline. The Sheet is convenient for inspection but editors can overwrite its rate formulas. No speed advantage is claimed.
+Student-confirmed decision. Both builds delivered 8/8 acceptance results. For a shared print desk I would choose the small code version because its rule, validation and output changes are visible in Git and the calculation runs offline. The Sheet is convenient for inspection but editors can overwrite its rate formulas. No speed advantage is claimed.
 
 ---
 
@@ -403,7 +403,7 @@ Draft for student review: Both builds delivered 8/8 acceptance results. For a sh
 
 <!-- Write your justification below this line -->
 
-Draft for student review: Limit use to the local fictional demo. T5 and T6 reject invalid inputs and T8 returns an explicit unavailable status with no total. Before wider use, review residual findings 3, 5 and 6 and verify the limits of editor access.
+Student-confirmed decision. Limit use to the local fictional demo. T5 and T6 reject invalid inputs and T8 returns an explicit unavailable status with no total. Before wider use, review residual findings 3, 5 and 6 and verify the limits of editor access.
 
 ---
 
@@ -416,6 +416,16 @@ Draft for student review: Limit use to the local fictional demo. T5 and T6 rejec
      confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
 
 <!-- Write your reflection below this line -->
+
+AI helped me develop and review the Print Desk Quote project using JavaScript and Google Sheets. During the read-only review, AI evaluated correctness, security, maintainability, testing, and failure handling. It identified potential risks and suggested improvements without modifying any files.
+
+One useful finding was that spreadsheet editors might accidentally change important formulas. However, this risk was not fully verified because access was not tested using a non-owner account. Therefore, I consider it a potential risk rather than a confirmed security problem.
+
+I reviewed the calculation logic, input validation, and recorded test results. Both implementations passed all eight acceptance tests. However, passing these tests does not guarantee that every possible problem has been identified.
+
+I prefer the code-based implementation because it provides better control over the calculation logic, testing, and future development. My release decision is Ready with conditions, limited to a local demonstration.
+
+In the future, I would add more edge-case tests, verify spreadsheet permissions using another account, protect important formula cells, and record development time more accurately. This project taught me that AI recommendations should always be checked against actual evidence before making engineering decisions.
 
 **Next improvement:** Add an automated check for exact quote parity when the fictional rate policy changes.
 
@@ -456,4 +466,3 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | L13 | Whole minutes were not recorded consistently across every phase. |
-| L16 | Student-authored reflection is pending. |
