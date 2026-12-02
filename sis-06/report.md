@@ -180,16 +180,46 @@ How you made sure the assistant made no automatic changes, and what it was given
 
 <!-- Write below this line -->
 
+A separate Codex reviewer was explicitly restricted to reading the committed snapshot, contract, formula export and stored runtime evidence. The worktree was clean before and after the review.
+
 What you sent, exactly:
 
 ```text
-(paste here)
+Act as an independent software engineering reviewer for my SIS 06 project, "Print Desk Quote", a printing quote calculator.
+GitHub PR: [https://github.com/ullii04/se-practice/pull/18](https://github.com/ullii04/se-practice/pull/18)
+IMPORTANT: This is a READ-ONLY review. Do not create, edit, delete, rename, or modify any files. Do not commit, push, merge, or change the repository in any way. Only inspect the existing code, documentation, and test evidence.
+Review the project in these five areas:
+1. Correctness: Check whether the calculator follows the requirements and calculates printing prices correctly. Review input validation, formulas, and edge cases.
+2. Security: Identify unsafe inputs, exposed sensitive information, dependency risks, and possible vulnerabilities.
+3. Maintainability: Evaluate code structure, readability, naming, duplication, and how easily the project can be updated.
+4. Testing: Review existing tests and evidence. Identify missing test cases and check whether the reported results are supported.
+5. Failure handling: Check how the calculator handles invalid inputs, missing values, calculation errors, and unexpected situations.
+Compare the JavaScript and Google Sheets implementations where relevant.
+For each finding, provide:
+- The affected file or section.
+- A short explanation of the problem.
+- Severity: High, Medium, or Low.
+- A recommended improvement.
+Clearly distinguish confirmed problems from possible risks. Do not invent test results or claim that tests passed without evidence.
+Finish with an overall assessment and state whether the project is ready for submission.
+Do not fix any problems. Report findings only and wait for my instructions.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+I inspected the repository snapshot, shared contract, formula export, and recorded results. The saved observations support the eight reported cases. Coverage is limited to those inputs, and this review did not execute any tests or change files.
+
+| # | Area | Status | Severity | File or section | Finding and recommendation |
+|---|---|---|---|---|---|
+| 1 | Correctness | Confirmed by inspection | Medium | `code/quote.mjs:3–6`, `lowcode/formulas.txt:1` | The JavaScript entry point uses truthiness for `rateCardReady`, so a string such as `"false"` reaches the quote branch. The worksheet rejects non-booleans with `ISLOGICAL`. Validate the argument type before checking availability and add a regression test. |
+| 2 | Correctness | Confirmed by inspection | Medium | `code/validation.mjs:1–2`, report §2.3 | The regular expression coerces arguments to strings. Numbers and arrays can therefore satisfy the check even though the JavaScript contract specifies canonical text. Require a string before applying the expression. The browser normally supplies a string, so this primarily affects callers of the exported function. |
+| 3 | Maintainability | Confirmed by inspection | Low | `code/index.html`, `code/quote.mjs:6` | The displayed rates and the calculated rates are maintained separately. A future change could update one without the other. Keep a shared rate table on the code side and add a contract check against the Sheet. |
+| 4 | Testing | Confirmed by inspection | Medium | Report §5, `code/`, `tests/` | The recorded tests cover the shared scenarios. The Python scripts check coursework files, and there is no repeatable application-level test suite in the code folder. Add executable cases for non-boolean readiness, invalid mode, and invalid input with an unavailable card. |
+| 5 | Security | Plausible | Medium | `lowcode/formulas.txt`, report §7.2 | If the Sheet is later shared with editors, editing the rate or result formulas could affect quote integrity. The formula export gives no evidence of live range protection. Verify sharing and protected ranges before granting editor access. |
+| 6 | Failure handling | Confirmed by inspection | Low | `code/ui.mjs:10–15` | Any unrecognized status falls through to the success message, and an exception bypasses result rendering. The current quote function returns only three known statuses. If it gains new failure paths, map success explicitly and render a clear fallback. |
+
+The builds show consistent results for the recorded happy paths, boundaries, repeated inputs and expected errors. Fix findings 1 and 2 first and re-run the shared cases. The coursework is still pending the review follow-up, student reflection, and completed declaration.
 ```
 
 ### 6.2 The findings, investigated
@@ -200,46 +230,81 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Non-boolean flag quotes | correctness | Ran assertion with string false | confirmed | code/quote.mjs and evidence/review-before.txt |
+| 2 | Non-text pages pass regex | correctness | Ran assertions with number and array inputs | confirmed | code/validation.mjs and evidence/review-before.txt |
+| 3 | Rates appear twice | maintainability | Compared displayed and calculated rates | confirmed | code/index.html and code/quote.mjs each contain 12 and 35. |
+| 4 | Initial tree lacks automated app suite | testing | Inspected committed pre-fix code tree | confirmed | The pre-fix code/README.md listed only the local server command; T1–T8 had saved observations but no automated runner. |
+| 5 | Future editors may change rates | security | Inspected exported formulas and sharing assumptions | plausible | No non-owner access was exercised. |
+| 6 | Unknown status uses success fallback | failure handling | Read message fallback and status producers | confirmed | code/ui.mjs default is Quote calculated; no unknown state exists in current logic. |
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #1
 
-**What I changed, and why:**
+**What I changed, and why:** Validate the readiness flag as a boolean before deciding whether rates are available.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+diff --git a/sis-06/code/quote.mjs b/sis-06/code/quote.mjs
+index d2b0eec..dcf6db4 100644
+--- a/sis-06/code/quote.mjs
++++ b/sis-06/code/quote.mjs
+@@ -1,7 +1,7 @@
+ import { validRequest } from './validation.mjs';
+ 
+ export function quote(pages, mode, rateCardReady) {
+-  if (!validRequest(pages, mode)) return { status: 'invalid_input', totalCents: null };
++  if (!validRequest(pages, mode) || typeof rateCardReady !== 'boolean') return { status: 'invalid_input', totalCents: null };
+   if (!rateCardReady) return { status: 'rate_unavailable', totalCents: null };
+   return { status: 'quoted', totalCents: Number(pages) * (mode === 'mono' ? 12 : 35) };
+ }
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33.231333
 ```
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #2
 
-**What I changed, and why:**
+**What I changed, and why:** Reject non-text page counts before applying the canonical page pattern.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+diff --git a/sis-06/code/validation.mjs b/sis-06/code/validation.mjs
+index aabb008..b885317 100644
+--- a/sis-06/code/validation.mjs
++++ b/sis-06/code/validation.mjs
+@@ -1,3 +1,3 @@
+ export function validRequest(pages, mode) {
+-  return /^(?:[1-9][0-9]?|100)$/.test(pages) && (mode === 'mono' || mode === 'color');
++  return typeof pages === 'string' && /^(?:[1-9][0-9]?|100)$/.test(pages) && (mode === 'mono' || mode === 'color');
+ }
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33.231333
 ```
 
 ---
@@ -324,8 +389,8 @@ Draft for student review: Both builds delivered 8/8 acceptance results. For a sh
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
+| Confirmed defects | Findings 1–4 and 6. |
+| Fixes | Findings 1 and 2 fixed; two new tests went from failing to passing. |
 | Remaining limitations | One job per check, no persistence or external rate source. |
 | Residual security risks | Sheet editors can change the formulas and rate constants. |
 
@@ -338,7 +403,7 @@ Draft for student review: Both builds delivered 8/8 acceptance results. For a sh
 
 <!-- Write your justification below this line -->
 
-Draft for student review: Limit use to the local fictional demo. T5 and T6 reject invalid inputs and T8 returns an explicit unavailable status with no total. Before wider use, complete the read-only review and verify the limits of editor access.
+Draft for student review: Limit use to the local fictional demo. T5 and T6 reject invalid inputs and T8 returns an explicit unavailable status with no total. Before wider use, review residual findings 3, 5 and 6 and verify the limits of editor access.
 
 ---
 
@@ -364,25 +429,25 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Codex, 2026-12-02 |
+| Exact model | not displayed |
+| Prompt (summary) | Build and compare the same feature from the SIS 06 brief. |
+| Output I used | JavaScript implementation, worksheet formulas and runtime checks. |
+| Problems I found in it | First report generation omitted observed values. |
+| Changes I made | Codex populated §5 using saved runtime output. |
+| Verification sources | evidence/code-runtime.json and evidence/lowcode-runtime.json |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Codex, 2026-12-02 |
+| Exact model | not displayed |
+| Prompt (summary) | Student’s five-area read-only prompt in §6.1. |
+| Output I used | Six findings in §6.2. |
+| Problems I found in it | Range protection and future editor behavior remained unverified. |
+| Changes I made | Codex applied type guards for findings 1 and 2 after reproducing both. |
+| Verification sources | evidence/review-before.txt and evidence/review-after.txt |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -390,4 +455,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L13 | Whole minutes were not recorded consistently across every phase. |
+| L16 | Student-authored reflection is pending. |
