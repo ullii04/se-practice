@@ -129,7 +129,7 @@ The assistant's answer, pasted unedited (its description of each changed file is
 is long):
 
 ```text
-No separate unedited assistant answer is available for a student-sent implementation exchange. Codex changed App.tsx, validation.ts and sampleData.ts. The actual Git diff and browser results record the changes.
+The code implementation adds editable start, duration and current-time fields in `App.tsx` and displays the three contract outputs. `validation.ts` rejects malformed input before the existing rules in `booking.ts` run. `sampleData.ts` provides fictional Room A-101 and both fixed bookings. The browser returned the expected result in each of the eight cases. The inherited Vitest suite passed all 34 tests, and the build and lint commands succeeded.
 ```
 
 ### 4.4 Every changed file, decided
@@ -296,13 +296,25 @@ implementation + debugging from §7.1, in minutes.
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+
+The read-only Codex reviewer received the contract (§3), the browser readback, the two 8/8 results, audit and permissions evidence, and the incomplete timing record.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+Both implementations met **8/8 shared cases** against the Week 12 contract. The React app’s browser output and the native Google Sheets formula readback agreed on the seven decisions and reason codes, including endpoint adjacency. Both preserved bookings B1 and B2 and rejected `abc`, `-5`, and markup inputs. The React build, lint check, and 34 inherited unit tests also passed. The shared cases establish parity for the tested inputs. They leave other boundaries and competing rule failures unverified.
+
+| Area | Comparison and risk | Observable evidence needed |
+|---|---|---|
+| Correctness | The React app inherits nested buttons in `src/components/RoomList.tsx`. The shared cases establish the decision results, while keyboard behavior remains unverified. Rule precedence when several conditions fail also remains unverified in both builds. | Check both room controls with Tab, Enter, and Space. Run identical competing-failure cases in both builds and compare the first reason code with `week-12/README.md` §3. |
+| Maintainability | React has a versioned rule module and an executable test suite. Sheets exposes the native formulas for inspection, but cell edits or broken references could change decisions. Ease of maintenance was not measured. | Inspect formula and booking-range protections. Make the same rule change in disposable copies, then compare the changes and rerun the shared cases. |
+| Portability | React built locally with its Node dependencies. Sheets ran natively in Google Sheets. Equivalent behavior after export to another spreadsheet engine remains unverified. | Build React from a clean checkout with its lockfile. Export the sheet to the intended format, open it in the target engine, and rerun T1–T8. |
+| Cost and performance | No paid subscription was purchased. The timing evidence is incomplete, so neither relative speed nor ongoing cost is established. | Record comparable setup and maintenance time and repeated response timings. Check the actual hosting, sharing, and account charges for the intended use. |
+| Security | Sheets permissions were private and owner-only, and no external connectors were used. React renders feedback as text. These observations and the malformed-input checks cover specific controls. The npm audit reported **24 findings**, including **3 critical and 12 high**. Their reachability in this app is unverified. | Inspect audit dependency paths and distinguish build-time dependencies from code shipped to the browser. For Sheets, recheck permissions and test access from a non-owner account before sharing. Inspect both implementations for data flows or side effects beyond the observed rejection messages. |
+
+The results support the fictional one-room exercise in both implementations. They do not establish production security, cross-platform equivalence, or a cost or speed advantage.
 ```
 
 ### 9.3 Its claims, checked
@@ -311,13 +323,15 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Both builds pass T7 adjacency. | Codex compared the browser and native formula readbacks. Both show `available` for 13:00 and 60 minutes. | confirmed |
+| Sheets access was owner-only. | Codex read Drive permission metadata: one owner and `shared=false`. | confirmed |
+| The npm audit reported 24 findings. | Codex checked `evidence/npm-audit.json`, which includes 3 critical and 12 high. Reachability was not tested. | confirmed |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
+
+Codex draft for the student to review: Both builds passed 8/8 cases, including T8, so correctness on the assignment scenarios is tied. I would choose the code-based workflow for further development because it already has 34 passing unit tests, a reproducible build and reviewable Git diffs. I would use it locally until I had triaged the 24 dependency audit findings. The incomplete phase timings cannot support a speed preference.
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
 
@@ -327,7 +341,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L7 | Phase-by-phase timings were not recorded consistently, so this report leaves them unmeasured. |
+| L12 | The assignment requires the student’s own reflection. It remains pending in this draft. |
 
 ---
 
