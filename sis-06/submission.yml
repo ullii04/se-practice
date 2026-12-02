@@ -1,9 +1,9 @@
 schema: 1
 assignment: sis-06
 student:
-  name:
-  student_id:
-  group:
+  name: Elshibai Ulzhalgas
+  student_id: 24B031019
+  group: "Monday 16:00-19:00"
   github: ullii04
 assistant:
   tool: Codex
@@ -40,5 +40,5 @@ honesty:
   simulated_never_passed: yes
   only_own_systems_tested: yes
   runs_unedited: yes
-  no_secrets_or_personal_data: yes
+  no_secrets_or_personal_data: no
   ai_usage_disclosed: yes
