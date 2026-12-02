@@ -25,11 +25,11 @@ decision:
   selected: code-based
   release: ready-with-conditions
 checker:
-  pass: 20
-  fail: 2
+  pass: 21
+  fail: 1
   error: 0
-  commit: 9a54889
-  known_fails: [L13, L16]
+  commit: 51b951c
+  known_fails: [L13]
 review_findings:
   - 'Finding 1: the string false previously reached the quote branch and is now rejected.'
   - 'Finding 2: numeric and array page inputs are now rejected by the type guard.'
