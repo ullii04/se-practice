@@ -1,0 +1,39 @@
+schema: 1
+week: '12'
+student:
+  name: Elshibai Ulzhalgas
+  student_id: 24B031019
+  github: ullii04
+assistant:
+  tool: Codex
+  model: not displayed
+project:
+  starting_point: week-11
+  baseline_commit: e557afc
+  language: ts
+  lowcode_builder: Google Sheets
+  lowcode_plan: free Google Sheets features
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 3
+decision:
+  recommended: code-based
+checker:
+  pass: 17
+  fail: 1
+  error: 0
+  commit: 58f9f21
+  known_fails: [L7]
+review_findings:
+  - 'T7: both runtimes allowed an interval touching the start of B2.'
+  - 'T8: both runtimes preserved exactly the two fixed bookings.'
+  - 'invalid_time: both runtimes rejected abc, negative duration, and literal markup.'
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
