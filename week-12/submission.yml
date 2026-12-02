@@ -1,8 +1,8 @@
 schema: 1
 week: '12'
 student:
-  name:
-  student_id:
+  name: Elshibai Ulzhalgas
+  student_id: 24B031019
   github: ullii04
 assistant:
   tool: Codex
