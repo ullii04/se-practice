@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Print Desk Quote, a fictional campus printing estimator |
+| The feature (one line) | Calculate the price for one print job. |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new |
+| Code-based stack (language, framework) | HTML and JavaScript ES modules, no framework |
+| Low-code platform and plan | Google Sheets, free features |
+| Assistant (tool) | Codex |
+| Exact model (with its version, or `not displayed`) | not displayed |
+| Environment (OS, browser, editor, runtime versions) | macOS, Chrome, Codex, Node.js 24 |
 
 ---
 
@@ -31,6 +31,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+A student volunteer at a fictional campus print desk needs to tell a visitor the price of a small print job before accepting it. Today the volunteer reads a rate card and multiplies the rate by the page count. That is easy for one page, but it is also easy to use the monochrome rate for a colour job or quote a number when the rate card is unavailable. The feature produces one quote from a quantity, a print mode and the status of the desk’s rate card.
+
+The two versions use the same fictional rates and the same integer-cent arithmetic. The application returns a machine-readable status, a total in cents when a quote exists, and a sentence that explains the outcome. Input validation comes first, so an invalid job is reported consistently even during a rate-card outage. The outage input represents whether the desk currently has an approved rate card. It is a normal feature input and can be exercised without relying on a live outage.
+
+This exercise covers one job at a time, one currency and two print modes. Taking payment, collecting names, storing quotes, contacting a printer and retrieving live rates are out of scope. Repeating a request should give the same output without changing the card.
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +44,27 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | Price matches quantity and mode using integer cents. | normal | T1–T4 |
+| AC2 | Accept only canonical integers 1–100 and the two exact modes. | invalid input | T5 and T6 |
+| AC3 | A valid request with an unavailable rate card returns no total and a clear message. | failure | T8 |
+| AC4 | Identical repeated requests return the same result. | normal | T7 |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | pages: text matching 1–100 without leading zeros; mode: mono or color; rateCardReady: boolean. |
+| Outputs | status: quoted, invalid_input, or rate_unavailable; totalCents: integer or blank; message: plain text. |
+| Rules | Validate first. Then if the rate card is unavailable return rate_unavailable. Otherwise multiply pages by 12 cents (mono) or 35 cents (color). No writes. |
+| Error feedback | invalid_input: Enter 1–100 pages and select a print mode. rate_unavailable: The rate card is unavailable. Try again later. |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | 10, mono, true | quoted / 120 |
+| 2 | 4, color, true | quoted / 140 |
+| 3 | 1, color, true | quoted / 35 |
 
 ---
 
@@ -143,14 +149,14 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | 10, mono, true | quoted / 120 |  |  |  |  |
+| T2 | normal | 4, color, true | quoted / 140 |  |  |  |  |
+| T3 | boundary | 1, color, true | quoted / 35 |  |  |  |  |
+| T4 | boundary | 100, mono, true | quoted / 1200 |  |  |  |  |
+| T5 | invalid | 0, mono, true | invalid_input / blank |  |  |  |  |
+| T6 | invalid | 1.5, color, true | invalid_input / blank |  |  |  |  |
+| T7 | repeated | 10, mono, true (twice) | quoted / 120 on both checks |  |  |  |  |
+| T8 | error | 10, mono, false | rate_unavailable / blank |  |  |  |  |
 
 ---
 
