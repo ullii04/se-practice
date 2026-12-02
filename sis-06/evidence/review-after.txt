@@ -1,0 +1,18 @@
+✔ rejects a non-boolean rate card flag (0.668ms)
+✔ rejects non-text page counts (0.060167ms)
+✔ T1 (0.063333ms)
+✔ T2 (0.031584ms)
+✔ T3 (0.033167ms)
+✔ T4 (0.031459ms)
+✔ T5 (0.041333ms)
+✔ T6 (0.038375ms)
+✔ T8 (0.037417ms)
+✔ T7 repeated checks produce the same quote (0.069125ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33.231333
