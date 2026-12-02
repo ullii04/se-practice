@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Desk Quote</title>
+<style>
+body{margin:0;background:#edf2f6;color:#16283a;font:1rem system-ui}
+main{max-width:36rem;margin:8vh auto;padding:2rem;background:white;border-radius:1rem}
+form{display:grid;gap:1rem}label{display:grid;gap:.3rem}
+input,select,button{font:inherit;padding:.65rem}button{background:#174567;color:white;border:0;border-radius:.35rem}
+output{display:block;margin-top:1.5rem;font-weight:600}
+</style>
+<main>
+<h1>Print Desk Quote</h1>
+<p>Fictional rates · Monochrome 12¢ per page · Color 35¢ per page</p>
+<form>
+<label>Pages <input name="pages" inputmode="numeric" value="10"></label>
+<label>Print mode <select name="mode"><option value="mono">Monochrome</option><option value="color">Color</option></select></label>
+<label><span><input name="rateCardReady" type="checkbox" checked> Rate card available</span></label>
+<button>Calculate quote</button>
+</form>
+<output aria-live="polite"></output>
+</main>
+<script type="module" src="./ui.mjs"></script>
+</html>
