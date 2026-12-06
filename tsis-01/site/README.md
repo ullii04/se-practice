@@ -2,6 +2,8 @@
 
 An original trilingual personal portfolio for Elshibai Ulzhalgas. It uses static HTML, CSS, and JavaScript, with separate Kazakh, Russian, and English copy. The full travel website remains a future idea. **Trip Lens is a new, small prototype made for this assignment**, not an older portfolio project.
 
+The profile now includes the author's approved study context (KBTU, third year, Information Systems) and personal interests: programming, data, machine learning, languages, dancing, hiking, socializing, and social/business events. These are presented as interests, not claims of expertise, fluency, event organization, or completed projects.
+
 ## Run locally
 
 From this directory, start Python's static server:
@@ -30,6 +32,7 @@ Upload the contents of this directory to the document root of a free InfinityFre
 ## Acceptance criteria
 
 - All page copy and metadata exist in `kk`, `ru`, and `en`.
+- Study context and personal-interest copy are available in all three locales.
 - Language changes preserve the current section and update the document language/title/description.
 - The future travel-site idea remains labelled as unfinished.
 - Trip Lens says its fictional values are illustrative and that the weighted score is not machine learning.
