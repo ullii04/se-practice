@@ -212,26 +212,73 @@ A template, a CSS framework, an icon set, a font, a library. Write `none` in the
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** CP3 commit will be recorded in the next checkpoint update; the output is the initial static site under `site/` at CP3.
 
-The exact initial prompt:
+The exact first prompt in this Codex session:
 
 ```text
-(paste here)
+TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
+
+Build and publish your own personal website through a documented vibe-coding workflow:
+requirements, design, coding, testing, review and launch as one traceable process.
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.
+A website without verifiable engineering evidence is incomplete. The report is Markdown in
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
+
+BOUNDARIES
+Truthful content, only what you want public. Never publish your student ID (not in the
+subdomain either), home address, phone number, grades or documents. Permission before
+publishing anyone else. Buy nothing: free hosting, free subdomain, free tokens.
+"Do not copy! Both authors of Identical/very similar personal websites will be failed
+from course." (course policy)
+
+CHECKPOINTS (in this order; push each when it is ready; advice: message me in Teams with your PR link)
+CP1 requirements: open the PR; report sections 2-3
+CP2 design: sitemap, wireframes, two UML diagrams as source (section 4)
+CP3 prototype: first version in site/, the first prompt and output (section 5)
+CP4 quality: translations, traceability, 12+ tests, agentic review (6-8)
+CP5 launch: HTTPS URL, tag, deployed checks, reflection (400-600 words) (9-10). THE DEADLINE, 11 Dec.
+
+TASKS (README sections 5-12)
+1. Requirements & Agile plan 5. Three-language experience
+2. Content, privacy & ethics 6. Testing, security & quality
+3. Design & UML 7. Repository, AI workflow & agentic review
+4. Vibe-coded implementation 8. Deployment, launch & reflection (400-600 words)
+Run python tests/check_tsis.py, fill submission.yml, run python tests/validate_submission.py.
+
+DELIVERABLE
+Branch: tsis-01
+Folder: tsis-01/ at the top of your se-practice repository
+Files: report.md, ai-evidence.md, AI_USAGE.md, submission.yml, site/, design/, evidence/, tests/
+Commits: one or more per checkpoint, "tsis-01: CP<n> ...", authored by you
+PR title: TSIS 01 - Personal Website (the public URL in the description's first line)
+Leave the PR OPEN until it is graded. Do not merge it. No credentials anywhere.
+
+DEFENCE (office hours, 11:00-14:00, about 5 minutes)
+Mon 7 Dec if turned in by Sun 6 Dec, 23:59 - what you defend is what is graded
+Sat 12 Dec everyone else
+A task you cannot explain scores zero. No defence, no mark.
+
+HOW TO SUBMIT
+Click + Add work -> Link -> paste your PULL REQUEST url, then Turn in.
+
+DEADLINE
+Friday 11 December 2026, 23:59 (Almaty).
 ```
+
+The generated first usable version is dependency-free semantic HTML/CSS/JavaScript. The detailed approved design and the author's later content answers were also in context: her name, Information Systems major, professional aspiration, web-graphics interest, future travel-site idea, light-brown/open visual preference and public GitHub contact. The two attached handout files supplied the full requirements. No portrait was supplied.
 
 ### 5.2 Clean-up of the generated code
 
-What you looked for, and what you found and removed. `none found` is a result when you say how you
-looked.
+What you looked for, and what you found and removed. `none found` is a result when you say how you looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | No unused libraries or build files: checked the `site/` tree; it contains only the HTML, one stylesheet, two local scripts/data files and instructions. |
+| Placeholder text | No `Lorem ipsum`, `TODO`, `FIXME` or sample-name strings found in `site/`; checked with `rg`. |
+| Fabricated claims | None found when checked against the author's approved facts; the travel website is explicitly labelled as a future, unbuilt idea. |
+| Exposed secrets | No credentials or prohibited data found by searching site files; site has no backend, form, or analytics. |
+| Unnecessary packages | No packages or runtime dependencies are used. |
 
 ---
 
@@ -239,28 +286,29 @@ looked.
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
+At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| About section link | navigation | Танысу | Обо мне | About |
+| Major section link | navigation | Мамандығым | Моя специальность | My field |
+| Locale choices | button | ҚАЗ · РУС · ENG | ҚАЗ · РУС · ENG | ҚАЗ · РУС · ENG |
+| Form validation | validation | Қолданылмайды: дерек енгізетін форма жоқ | Не применяется: формы для ввода данных нет | Not applicable: there is no data-entry form |
+| Page title | metadata | Elshibai Ulzhalgas — Ашық бағыт дәптері | Elshibai Ulzhalgas — Открытый маршрут | Elshibai Ulzhalgas — Open route notes |
+| Introduction | content | Қызығушылықтың өз бағыты бар. Мен өз мамандығымды — ақпараттық жүйелерді жақсы көремін. | У любопытства есть свой маршрут. Я люблю свою специальность — информационные системы. | Curiosity has a route. I love Information Systems. |
+| Motivation | content | Болашақта немен айналыссам да, осы негіз мені алға жетелейді деп сенемін. | Верю, что эта база поможет мне двигаться дальше, чем бы я ни занималась в будущем. | I believe that foundation will help me go further, whatever I choose next. |
+| Web graphics | content | Маған веб-мазмұнға арналған графика жасаған ұнайды. | Мне нравится создавать графику для веб-контента. | I enjoy creating graphics for web content. |
+| Future travel idea | content | Болашақ жоба ретінде зерттеп көргім келеді. | Идея, которую мне хотелось бы исследовать. | A project idea I'd like to explore. |
+| Safe contact | content | Ашық профилімді көру | Открыть мой публичный профиль | Visit my public profile |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | Draft translations were checked for matching keys and UTF-8 in the local tests and rendered in the local browser. **Author's own language review is still pending; do not mark translations as reviewed until I approve the wording.** |
+| How the switch keeps the visitor on the same page | The script updates only text and metadata, keeps the hash, and writes the selected locale to the `lang` query parameter. Browser check: switching at `#next` kept `#next`. |
+| `lang` attribute per language | JavaScript sets `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">` for the selected locale. |
+| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 and the letters ә, ғ, қ, ң, ө, ұ, ү, һ, і were checked in local site content and browser rendering. Deployed check is pending because InfinityFree is not configured. |
 
 ---
 
