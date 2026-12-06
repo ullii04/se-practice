@@ -270,6 +270,26 @@ class PortfolioTests(unittest.TestCase):
         self.assertIn("fictional", self.copy["en"]["tripIntro"].lower())
         self.assertIn("not machine learning", self.copy["en"]["tripIntro"].lower())
 
+    def test_personal_profile_includes_study_context_and_hobbies_in_all_locales(self):
+        required = {
+            "studyContext", "interestEyebrow", "interestTitle", "interestIntro",
+            "interestCodingTitle", "interestCodingText", "interestLanguagesTitle",
+            "interestLanguagesText", "interestMovementTitle", "interestMovementText",
+            "interestCommunityTitle", "interestCommunityText"
+        }
+        expected_terms = {
+            "kk": ("KBTU", "үшінші курста", "бағдарламалауды", "деректерді", "машиналық оқытуды", "тілдерді", "би билегенді", "тауға шығып", "адамдармен араласуды", "іскерлік іс-шараларға"),
+            "ru": ("KBTU", "третьем курсе", "программирование", "данными", "машинное обучение", "языки", "танцевать", "ходить в горы", "общаться", "деловых мероприятиях"),
+            "en": ("KBTU", "third-year", "programming", "data", "machine-learning", "languages", "dancing", "hiking", "socializing", "business events")
+        }
+        for locale, terms in expected_terms.items():
+            self.assertTrue(required.issubset(self.copy[locale]), f"missing profile copy for {locale}")
+            visible = " ".join(self.copy[locale][key] for key in required).casefold()
+            for term in terms:
+                self.assertIn(term.casefold(), visible, f"{locale} profile is missing {term}")
+        self.assertIn('id="interests"', self.html)
+        self.assertIn('href="#interests"', self.html)
+
     def run_locale_harness(self):
         import subprocess
 
