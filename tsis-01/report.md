@@ -26,7 +26,7 @@
 | | |
 | --- | --- |
 | Target audience | Classmates, instructors, collaborators and people interested in my Information Systems learning direction |
-| User goals | Learn who I am, why I value Information Systems, what visual work I enjoy, what I want to explore next and how to reach my public GitHub profile |
+| User goals | Learn who I am, where and what I study, why I value Information Systems, what I enjoy in and outside class, what I want to explore next and how to reach my public GitHub profile |
 | Scope | One responsive, single-page portfolio in Kazakh, Russian and English; semantic static site; safe public GitHub link; deployment target is a free InfinityFree subdomain over HTTPS |
 | Constraints | Free services only; no credentials in Git; only facts I approved; no student ID, address, phone, grades or documents; ask permission for anyone else's information or image; preserve location on language switch |
 | Risks | Public oversharing; inaccurate translation; invented claims about work; slow SSL activation; language overflow on phones; public repository makes report and submission metadata visible |
@@ -49,6 +49,7 @@ At least 8 functional requirements:
 | FR-09 | Show a custom, original cinematic route-atlas illustration that does not depend on a supplied portrait. |
 | FR-10 | Explain the author's interest in databases/data analysis, machine-learning models she studied, learning-by-doing, and her poster/social-media design process without claiming unprovided mastery or tools. |
 | FR-11 | Provide the Trip Lens prototype: adjust three preference weights and see a deterministic ranking of fictional route styles, with explicit neutral and tie states. |
+| FR-12 | Present the author's approved university, study year and interests in technology, languages, movement and community in all three locales. |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility, privacy, security, performance, maintainability: all seven covered between them.
 
@@ -75,6 +76,7 @@ At least 6 stories:
 | US-05 | As a mobile visitor, I want a layout that fits my phone so that I can browse without sideways scrolling. |
 | US-06 | As a visitor, I want a safe way to contact her so that I can find her approved public profile. |
 | US-07 | As a curious visitor, I want to adjust travel preferences so that I can understand how a transparent matching prototype reacts to different priorities. |
+| US-08 | As a visitor, I want to know where and what she studies and what she enjoys outside class so that I can understand more of her everyday interests. |
 
 At least one criterion per story, in Given / When / Then:
 
@@ -87,6 +89,7 @@ At least one criterion per story, in Given / When / Then:
 | AC-05 | US-05 | The viewport is 320 CSS px wide | The visitor browses all sections | Text and controls fit without horizontal page scrolling |
 | AC-06 | US-06 | The visitor reaches the contact area | They activate the GitHub link | It opens the author's public GitHub profile with an accessible label |
 | AC-07 | US-07 | The Trip Lens prototype is loaded | They adjust the weights, set all weights to zero, or create a tie | Fictional route styles rerank by weighted mean; zero weights show a neutral prompt, ties share a rank, and no real travel advice or machine learning is implied |
+| AC-08 | US-08 | The visitor opens the page in any supported locale | They read the study-context and interests sections | KBTU, third-year Information Systems study and the author's stated interests are accurately shown in that language |
 
 ### 2.4 Backlog
 
@@ -96,7 +99,7 @@ At least one criterion per story, in Given / When / Then:
 | --- | --- | --- | --- | --- |
 | Baseline and privacy choices | FR-01–FR-09, AC-01–AC-06 | must | 1 | drafted from brief and author's answers |
 | Sitemap, responsive wireframes, UML | FR-05–FR-07 | must | 1 | complete; updated to cinematic chapters and Trip Lens |
-| Static site and full translations | FR-01–FR-11 | must | 2 | implemented locally; 29-test suite passing; three translations still need author review |
+| Static site and full translations | FR-01–FR-12 | must | 2 | implemented locally; 30-test suite passing; three translations still need author review |
 | Local, browser, human and deployed checks | AC-01–AC-07, NFR-01–NFR-07 | must | 2 | local tests/browser checks progressing; human and deployed checks need owner participation |
 | Optional portrait after owner supplies one | FR-09 | could | 2 | not supplied |
 
@@ -109,7 +112,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | CP1 Requirements | 2026-12-06 | `ebdf5bcf5cd81bce22df6f2998e6e57a2ac7bbfe` | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted and committed |
 | CP2 Design | 2026-12-06 | `6c9ff9689abbf8a79cade6d181f9b467ec6fb1d8` | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
 | CP3 Prototype | 2026-12-06 | `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` | No additional question | Committed the first usable static output unchanged with the first prompt and 17 passing local checks. |
-| CP4 Quality | 2026-12-06 | `8eb44136af2dedea8cd553d7892f8a252e80d67e` | User approved cinematic redesign and new Trip Lens concept | Replaced the visual system, expanded truthful content, added the trilingual weighted-score prototype, and added algorithm/accessibility/locale checks. This commit adds the Trip Lens ranking logic; follow-up commits record the reports and submission facts. |
+| CP4 Quality | 2026-12-06 | `62786c4af3ae9055a11ea2f1389f821515dcc4fc` | User approved the cinematic redesign and supplied KBTU, third-year status and additional interests | Added the study context and a dedicated interest chapter in kk/ru/en, updated both wireframes, and added regression coverage. The code commit is recorded here; follow-up commits align report and submission metadata. |
 | CP5 Launch | pending | pending | Not yet | Hosting not configured |
 
 ---
@@ -124,6 +127,8 @@ Every page section, photograph, icon, certificate or external item. **kk / ru / 
 | --- | --- | --- | --- | --- | --- |
 | Name and approved introduction | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied and approved for public website |
 | Information Systems motivation and career direction | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; translated copy requires author's review |
+| University, year and major | yes | yes | yes | Author's latest answer: KBTU, third year, Information Systems | Author explicitly supplied for publication |
+| Technology, language, dance, hiking and social/business-event interests | yes | yes | yes | Author's latest answer in this conversation | Author explicitly supplied; no event organizer, language fluency or achievement claim added |
 | Database/data-analysis interest and machine-learning study | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author says she studied models; no claim that she trained or deployed a model |
 | Learning-by-doing story about understanding frontend/backend cooperation | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | General learning example; no invented course/project title |
 | Poster and social-media graphic process | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; exact software/tools intentionally not named |
@@ -141,6 +146,9 @@ Every page section, photograph, icon, certificate or external item. **kk / ru / 
 | --- | --- | --- |
 | Name: Elshibai Ulzhalgas | public | The author supplied it for the public site. |
 | Major: Information Systems | public | The author supplied it for the public site. |
+| University: KBTU | public | The author explicitly supplied it for the public site. |
+| Study year: third year | public | The author explicitly supplied it for the public site. |
+| Interests: programming, data, machine learning, languages, dancing, hiking, socializing and business/social events | public | The author explicitly supplied these interests; the page presents them as interests, not expertise or achievements. |
 | Professional aspiration and motivation | public | The author supplied it in her own words and approved its use. |
 | Web visual-art interest | public | The author supplied it; no specific tools or outcomes are claimed. |
 | Travel website | public (future idea only) | The author clarified it has not been built; label it as a future exploration. |
@@ -176,6 +184,7 @@ One-page cinematic route atlas
 ├── #learning (Information Systems motivation, career goal, database/data analysis interest)
 ├── #learning-story (learning by doing; understanding frontend/backend cooperation)
 ├── #creative (poster and social-media graphics process)
+├── #interests (KBTU third-year study context; technology, languages, dance, hiking and events)
 ├── #trip-lens (new interactive fictional travel-style matching prototype)
 ├── #next (a full travel website remains a future idea)
 └── #contact (public GitHub profile and privacy note)
@@ -197,7 +206,7 @@ One-page cinematic route atlas
 
 | | |
 | --- | --- |
-| Page or component structure | One semantic HTML page; sticky locale navigation; dramatic hero and CSS route illustration; Field note, Learning story, Creative process, Trip Lens, future idea and Contact sections; footer privacy note. CSS owns the visual system; `site.js` owns locale switching/metadata; `trip-lens.js` scores the fictional styles; `translations.js` owns all three language dictionaries. |
+| Page or component structure | One semantic HTML page; sticky locale navigation; dramatic hero and CSS route illustration; Field note, Learning story, Creative process, Interests, Trip Lens, future idea and Contact sections; footer privacy note. CSS owns the visual system; `site.js` owns locale switching/metadata; `trip-lens.js` scores the fictional styles; `translations.js` owns all three language dictionaries. |
 | Navigation | Same-page anchors; semantic navigation landmark; language switch stays in the header. |
 | Language switching | JavaScript reads one of three separated dictionaries, updates marked text and document metadata, and restores the currently selected section after switching. |
 | Storage | No database, account, cookies or persistent personal data. The page is static; current language/section may be represented in the URL only. |
@@ -308,12 +317,15 @@ At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` 
 | --- | --- | --- | --- | --- |
 | About section link | navigation | Танысу | Обо мне | About |
 | Major section link | navigation | Мамандығым | Моя специальность | My field |
+| Interests section link | navigation | Қызығушылықтар | Интересы | Interests |
 | Locale choices | button | ҚАЗ · РУС · ENG | ҚАЗ · РУС · ENG | ҚАЗ · РУС · ENG |
 | Form validation | validation | Қолданылмайды: дерек енгізетін форма жоқ | Не применяется: формы для ввода данных нет | Not applicable: there is no data-entry form |
 | Page title | metadata | Elshibai Ulzhalgas — Ашық бағыт дәптері | Elshibai Ulzhalgas — Открытый маршрут | Elshibai Ulzhalgas — Open route notes |
 | Introduction | content | Қызығушылықтың өз бағыты бар. Мен өз мамандығымды — ақпараттық жүйелерді жақсы көремін. | У любопытства есть свой маршрут. Я люблю свою специальность — информационные системы. | Curiosity has a route. I love Information Systems. |
 | Motivation | content | Болашақта немен айналыссам да, осы негіз мені алға жетелейді деп сенемін. | Верю, что эта база поможет мне двигаться дальше, чем бы я ни занималась в будущем. | I believe that foundation will help me go further, whatever I choose next. |
 | Career direction | content | Болашақта ақпараттық жүйелер саласында жұмыс істегім келеді. | В будущем я хочу работать в сфере информационных систем. | I want to work in Information Systems in the future. |
+| Study context | content | KBTU-де ақпараттық жүйелер мамандығы бойынша үшінші курста оқимын. | Учусь на третьем курсе специальности «Информационные системы» в KBTU. | I’m a third-year Information Systems student at KBTU. |
+| Interests | content | Бағдарламалау, деректер, машиналық оқыту, тілдер, би, тау жорықтары және іс-шараларға қызығамын. | Интересуюсь программированием, данными, машинным обучением, языками, танцами, походами и мероприятиями. | I enjoy programming, data, machine learning, languages, dancing, hiking and events. |
 | Web graphics | content | Маған веб-мазмұнға арналған графика жасаған ұнайды. | Мне нравится создавать графику для веб-контента. | I enjoy creating graphics for web content. |
 | Data interest | content | Деректер қоры мен талдауға қызығамын; машиналық оқыту тақырыбында әртүрлі модельдермен таныстым. | Я интересуюсь базами данных и анализом данных; при изучении машинного обучения познакомилась с разными моделями. | I am interested in databases and data analysis; I have studied machine-learning models. |
 | Trip Lens disclaimer | content | Бағыттар мен ұпайлар ойдан алынған; бұл машиналық оқыту емес. | Направления и оценки вымышлены; это не машинное обучение. | The destinations and scores are fictional; this is not machine learning. |
@@ -347,6 +359,7 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | AC-05 | FR-09, NFR-01 | T-06, T-07, T-27 | PASS |
 | AC-06 | FR-08, NFR-04 | T-08, T-09, T-12 | PASS |
 | AC-07 | FR-11, NFR-03, NFR-05 | T-22–T-29 | PASS |
+| AC-08 | FR-12 | T-02, T-33 | PASS |
 
 ### 7.2 Executed tests
 
@@ -387,6 +400,7 @@ At least 12. **Category:** navigation, language switching, responsive layout, li
 | T-30 | accessibility/contrast | Calculate cream, muted cream and amber text contrast on the night canvas | Each text color is at least 4.5:1 | Contrast ratios: cream 15.35:1, muted cream 9.20:1, amber 8.54:1 | PASS | Python unittest, local |
 | T-31 | Trip Lens regression | Check that ranked DOM changes with result order and ties stay stable | The visual list and screen-reader order remain aligned | Regression test confirms results are appended to the list in sorted order and CSS visual reordering is disabled | PASS | Python unittest, local |
 | T-32 | mobile readability | Inspect card-description font size and layout at 320 CSS px | Secondary route descriptions remain readable without widening the page | Description text is 16px; document and body widths remain 320px | PASS | In-app browser (Chromium), local |
+| T-33 | content/localization | Check KBTU, third-year study, major, eight interest topics and the Interests anchor in every locale | Approved facts are complete, translated and reachable from navigation | Study context and stated interests appear in all three dictionaries; `#interests` exists and is linked | PASS | Python unittest, local |
 
 ### 7.3 Automated checks
 
@@ -394,7 +408,7 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| `python -m unittest discover -s tests -p test_site.py -v` | 29 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, cinematic layout and three-language prototype copy | PASS, 29 tests, 0 failures |
+| `python -m unittest discover -s tests -p test_site.py -v` | 30 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, cinematic layout, expanded biography and three-language copy | PASS, 30 tests, 0 failures |
 | Python `html.parser` | Parse the UTF-8 HTML document | Parsed `site/index.html` successfully |
 | HTML Tidy (`tidy -qe -errors`) | Local HTML syntax check | Exit 2; this installed legacy Tidy does not recognize HTML5 elements such as `header`, `nav`, `main`, `section` and inline SVG, so it is not a valid HTML5 conformance verdict |
 | `python tests/check_tsis.py` | 26 assignment checks against this folder | Latest CP4 run: 20 PASS, 6 FAIL, 0 ERROR. Remaining failures are E1, E2, A1, L4, L14 and L15; its user-test count is a false positive because the browser test was run by the implementer. |
