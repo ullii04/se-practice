@@ -21,25 +21,29 @@ site:
   authentication: "none"
 
 counts:
-  functional_requirements: 9
+  functional_requirements: 11
   nonfunctional_requirements: 7
-  user_stories: 6
-  acceptance_criteria: 6
-  tests: 21
-  tests_passed: 20
+  user_stories: 7
+  acceptance_criteria: 7
+  tests: 32
+  tests_passed: 31
   exchanges: 0
 
 checker:
-  pass: 18
-  fail: 8
+  pass: 20
+  fail: 6
   error: 0
-  commit: "9b8d131"
-  known_fails: [E1, E2, A1, L1, L4, L13, L14, L15]
+  commit: 8eb44136af2dedea8cd553d7892f8a252e80d67e
+  known_fails: [E1, E2, A1, L4, L14, L15]
 
 review_findings:
   - "T-20: translations.js omitted the author's stated wish to work in Information Systems; added careerDirection in kk, ru and en, with a regression test."
-  - "T-21: site.css used #a96348 for small text; introduced a darker text accent and calculated WCAG AA contrast on both paper backgrounds."
-  - "T-12: test_site.py only scans student-ID and phone patterns; report wording now states this narrow automated privacy scope instead of overstating it."
+  - "T-21: a small text accent needed higher contrast on the former paper theme; retained and checked its contrast token while the cinematic theme uses cream and muted cream text on dark surfaces."
+  - "T-12: the privacy scan only checks student-ID and phone patterns; report wording states that narrow coverage instead of claiming it detects all private information."
+  - "T-28: screen readers encountered Trip Lens cards in the original order even when CSS visually ranked them; the actual list DOM now follows rank and preserves the original order for ties."
+  - "T-30: card descriptions were too small; increased them to 16px on desktop and mobile, and recorded a separate 320px readability check."
+  - "T-31: the learning story initially linked related problems specifically to frontend/backend cooperation; revised it to say the author learned to handle related problems while learning website work."
+  - "T-12: the privacy scan only checks student-ID and phone patterns; report wording states that narrow coverage instead of claiming it detects all private information."
 
 honesty:
   free_plans_only: "no"
