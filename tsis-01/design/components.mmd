@@ -2,8 +2,9 @@ flowchart TB
     Visitor[Visitor]
     subgraph StaticSite[Static site on InfinityFree]
       HTML[index.html<br/>semantic page and landmarks]
-      CSS[assets/css/site.css<br/>route-journal visual system]
+      CSS[assets/css/site.css<br/>night-route cinematic system and responsive layout]
       JS[assets/js/site.js<br/>navigation and locale behavior]
+      TRIP[assets/js/trip-lens.js<br/>weighted scoring, tie/zero states and live summary]
       DICT[assets/data/translations.js<br/>kk · ru · en content]
       CONTACT[Public GitHub profile link]
     end
@@ -11,4 +12,7 @@ flowchart TB
     HTML --> CSS
     HTML --> JS
     JS --> DICT
+    JS --> TRIP
+    TRIP --> DICT
+    TRIP --> HTML
     HTML --> CONTACT
