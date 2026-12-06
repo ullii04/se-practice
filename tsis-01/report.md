@@ -105,7 +105,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | CP1 Requirements | 2026-12-06 | `ebdf5bcf5cd81bce22df6f2998e6e57a2ac7bbfe` | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted and committed |
 | CP2 Design | 2026-12-06 | `6c9ff9689abbf8a79cade6d181f9b467ec6fb1d8` | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
 | CP3 Prototype | 2026-12-06 | `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` | No additional question | Committed the first usable static output unchanged with the first prompt and 17 passing local checks. |
-| CP4 Quality | 2026-12-06 | pending | Translation review still needed from author | Added explicit career direction, a contrast-safe text accent, two regression tests and independent review; awaiting final CP4 commit. |
+| CP4 Quality | 2026-12-06 | `c7fc02eb2494249137f8184ea30522e1cc2af52f` | Translation review still needed from author | Added explicit career direction, a contrast-safe text accent, two regression tests, independent review and an honest evidence/launch status. |
 | CP5 Launch | pending | pending | Not yet | Hosting not configured |
 
 ---
@@ -416,7 +416,14 @@ What the assistant received, instead of a vague prompt.
 
 ### 8.2 The agentic review
 
-The independent read-only reviewer was asked to inspect the local `tsis-01/` tree against requirements, privacy/security, accessibility and maintainability, then return strengths, prioritized findings with file locations, declined-to-judge items, and evidence-based recommendations. The exact dispatch text was not retained as a separate transcript, so this description is not represented as a verbatim quote.
+The independent read-only reviewer was asked to inspect the local `tsis-01/` tree against requirements, privacy/security, accessibility and maintainability, then return strengths, prioritized findings with file locations, declined-to-judge items, and evidence-based recommendations. The exact dispatch text was not retained as a separate transcript, so the following is only a prompt summary, not a verbatim transcript:
+
+```text
+Review the local tsis-01 static portfolio against the approved requirements, privacy and security,
+accessibility, responsive behavior, and maintainability. Return strengths, prioritized findings with
+file locations, items you could not assess, and concrete evidence-based recommendations. Say whether
+you ran the tests; do not claim unverified behavior.
+```
 
 Review outcome: important findings were (1) state the author's field-related career direction explicitly, (2) use a text accent with at least 4.5:1 contrast for normal-sized text, and (3) make the privacy test's narrow scan scope explicit. Minor findings were to label the browser test specifically as Chromium and to leave translation accuracy, classmate usability, and deployment for human verification. The reviewer did not run the tests.
 
