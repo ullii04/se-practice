@@ -12,6 +12,7 @@ SITE = ROOT / "site"
 HTML = SITE / "index.html"
 CSS = SITE / "assets" / "css" / "site.css"
 JS = SITE / "assets" / "js" / "site.js"
+TRIP_JS = SITE / "assets" / "js" / "trip-lens.js"
 COPY = SITE / "assets" / "data" / "translations.js"
 
 
@@ -86,6 +87,7 @@ class PortfolioTests(unittest.TestCase):
         cls.html = read(HTML)
         cls.css = read(CSS)
         cls.js = read(JS)
+        cls.trip_js = read(TRIP_JS)
         cls.copy = locale_copy()
         cls.markup = Markup()
         cls.markup.feed(cls.html)
@@ -135,6 +137,16 @@ class PortfolioTests(unittest.TestCase):
         accent = accent_match.group(1)
         for background in ("#f3ecdf", "#fffaf0"):
             self.assertGreaterEqual(contrast_ratio(accent, background), 4.5, f"{accent} on {background}")
+
+    def test_cinematic_text_palette_meets_wcag_aa_on_the_night_canvas(self):
+        colors = {}
+        for token in ("night", "cream", "cream-muted", "amber"):
+            match = re.search(rf"--{re.escape(token)}:\s*(#[0-9a-fA-F]{{6}})", self.css)
+            self.assertIsNotNone(match, f"define --{token}")
+            colors[token] = match.group(1)
+        for foreground in ("cream", "cream-muted", "amber"):
+            self.assertGreaterEqual(contrast_ratio(colors[foreground], colors["night"]), 4.5,
+                                    f"--{foreground} must have WCAG AA contrast on --night")
 
     def test_all_rendered_copy_keys_exist_in_each_locale(self):
         self.assertGreater(len(self.markup.copy_keys), 0)
@@ -204,10 +216,71 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(result["afterUnsupported"]["lang"], "en")
         self.assertEqual(result["afterUnsupported"]["title"], self.copy["en"]["pageTitle"])
 
+    def test_trip_lens_uses_weighted_scores_and_stable_default_ranking(self):
+        result = self.run_trip_lens_harness()
+        self.assertTrue(result["implemented"], result.get("reason"))
+        self.assertEqual([row["id"] for row in result["default"]["results"]], ["slow", "city", "nature"])
+        self.assertAlmostEqual(result["default"]["results"][0]["score"], 4.0)
+
+    def test_trip_lens_zero_weights_show_neutral_state(self):
+        result = self.run_trip_lens_harness()
+        self.assertTrue(result["implemented"], result.get("reason"))
+        self.assertEqual(result["zero"]["state"], "neutral")
+        self.assertTrue(all(row["rank"] is None for row in result["zero"]["results"]))
+
+    def test_trip_lens_equal_scores_share_a_rank(self):
+        result = self.run_trip_lens_harness()
+        self.assertTrue(result["implemented"], result.get("reason"))
+        self.assertEqual([row["rank"] for row in result["tie"]["results"]], [1, 1])
+
+    def test_trip_lens_keeps_visual_and_screen_reader_card_order_in_sync(self):
+        self.assertIn('const displayOrder = result.state === "neutral" ? options.map', self.trip_js)
+        self.assertIn("result.results.map((row) => row.id)", self.trip_js)
+        self.assertIn("if (card) list.append(card)", self.trip_js)
+        self.assertIn('card.style.order = ""', self.trip_js)
+        self.assertIn('data-trip-announcement aria-live="polite"', self.html)
+
+    def test_trip_lens_markup_is_labeled_and_discloses_illustrative_data(self):
+        controls = [(tag, attrs) for tag, attrs in self.markup.tags if attrs.get("data-trip-weight")]
+        self.assertEqual(len(controls), 3)
+        self.assertTrue(all(tag == "input" and attrs.get("type") == "range" for tag, attrs in controls))
+        self.assertIn("tripIntro", self.copy["en"])
+        self.assertIn("fictional", self.copy["en"]["tripIntro"].lower())
+        self.assertIn("not machine learning", self.copy["en"]["tripIntro"].lower())
+
+    def test_cinematic_layout_has_trip_lens_section_and_mobile_breakpoint(self):
+        self.assertIn('id="trip-lens"', self.html)
+        self.assertRegex(self.css, r"--night\s*:")
+        self.assertIn("trip-lens", self.css)
+        self.assertRegex(self.css, r"@media\s*\([^)]*max-width")
+
+    def test_expanded_story_is_grounded_and_available_in_all_locales(self):
+        required_keys = {
+            "dataInterest", "learningByDoing", "creativeProcess", "tripIntro",
+            "tripScoreExplanation", "tripFactorBudget", "tripFactorTime", "tripFactorDiscovery",
+            "tripOptionCity", "tripOptionNature", "tripOptionSlow", "tripNeutralStatus",
+            "tripTieStatus", "tripLeaderStatus"
+        }
+        for locale in ("kk", "ru", "en"):
+            self.assertTrue(required_keys.issubset(self.copy[locale]), f"missing copy for {locale}")
+        english = " ".join(self.copy["en"][key] for key in required_keys).lower()
+        self.assertIn("machine-learning models", self.copy["en"]["dataInterest"].lower())
+        self.assertIn("poster and social-media graphics", self.copy["en"]["creativeProcess"].lower())
+        self.assertIn("frontend and backend", self.copy["en"]["learningByDoing"].lower())
+        self.assertIn("fictional", self.copy["en"]["tripIntro"].lower())
+        self.assertIn("not machine learning", self.copy["en"]["tripIntro"].lower())
+
     def run_locale_harness(self):
         import subprocess
 
         harness = ROOT / "tests" / "locale_harness.cjs"
+        completed = subprocess.run(["node", str(harness)], cwd=ROOT, capture_output=True, text=True, check=True)
+        return json.loads(completed.stdout)
+
+    def run_trip_lens_harness(self):
+        import subprocess
+
+        harness = ROOT / "tests" / "trip_lens_harness.cjs"
         completed = subprocess.run(["node", str(harness)], cwd=ROOT, capture_output=True, text=True, check=True)
         return json.loads(completed.stdout)
 
