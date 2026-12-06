@@ -10,7 +10,7 @@
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | Codex desktop; account plan not displayed here; no separate purchase made for this task |
+| Vibe-coding platform and plan (`free` and its name) | Codex desktop using the free-use allowance specified for this assignment; no paid token/API purchase was made |
 | Assistant (tool) | OpenAI Codex |
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Planned: static HTML, CSS and JavaScript; no framework |
@@ -46,7 +46,9 @@ At least 8 functional requirements:
 | FR-06 | Provide a language switch on the page that retains the visitor's current section. |
 | FR-07 | Update visible text, document language, page title and description for the selected locale. |
 | FR-08 | Show a privacy note and a link to my public GitHub profile as the approved contact route. |
-| FR-09 | Show a custom, original route-journal visual illustration that does not depend on a supplied portrait. |
+| FR-09 | Show a custom, original cinematic route-atlas illustration that does not depend on a supplied portrait. |
+| FR-10 | Explain the author's interest in databases/data analysis, machine-learning models she studied, learning-by-doing, and her poster/social-media design process without claiming unprovided mastery or tools. |
+| FR-11 | Provide the Trip Lens prototype: adjust three preference weights and see a deterministic ranking of fictional route styles, with explicit neutral and tie states. |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility, privacy, security, performance, maintainability: all seven covered between them.
 
@@ -72,6 +74,7 @@ At least 6 stories:
 | US-04 | As a multilingual visitor, I want to change the language so that I can read the page comfortably. |
 | US-05 | As a mobile visitor, I want a layout that fits my phone so that I can browse without sideways scrolling. |
 | US-06 | As a visitor, I want a safe way to contact her so that I can find her approved public profile. |
+| US-07 | As a curious visitor, I want to adjust travel preferences so that I can understand how a transparent matching prototype reacts to different priorities. |
 
 At least one criterion per story, in Given / When / Then:
 
@@ -83,6 +86,7 @@ At least one criterion per story, in Given / When / Then:
 | AC-04 | US-04 | A page section is currently visible | The visitor chooses another language | Translated content and metadata update and that section remains selected |
 | AC-05 | US-05 | The viewport is 320 CSS px wide | The visitor browses all sections | Text and controls fit without horizontal page scrolling |
 | AC-06 | US-06 | The visitor reaches the contact area | They activate the GitHub link | It opens the author's public GitHub profile with an accessible label |
+| AC-07 | US-07 | The Trip Lens prototype is loaded | They adjust the weights, set all weights to zero, or create a tie | Fictional route styles rerank by weighted mean; zero weights show a neutral prompt, ties share a rank, and no real travel advice or machine learning is implied |
 
 ### 2.4 Backlog
 
@@ -91,9 +95,9 @@ At least one criterion per story, in Given / When / Then:
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Baseline and privacy choices | FR-01–FR-09, AC-01–AC-06 | must | 1 | drafted from brief and author's answers |
-| Sitemap, responsive wireframes, UML | FR-05–FR-07 | must | 1 | next |
-| Static site and full translations | FR-01–FR-09 | must | 2 | planned |
-| Local, browser, human and deployed checks | AC-01–AC-06, NFR-01–NFR-07 | must | 2 | planned; human and deployed checks need owner participation |
+| Sitemap, responsive wireframes, UML | FR-05–FR-07 | must | 1 | complete; updated to cinematic chapters and Trip Lens |
+| Static site and full translations | FR-01–FR-11 | must | 2 | implemented locally; 29-test suite passing; three translations still need author review |
+| Local, browser, human and deployed checks | AC-01–AC-07, NFR-01–NFR-07 | must | 2 | local tests/browser checks progressing; human and deployed checks need owner participation |
 | Optional portrait after owner supplies one | FR-09 | could | 2 | not supplied |
 
 ### 2.5 Checkpoints
@@ -105,7 +109,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | CP1 Requirements | 2026-12-06 | `ebdf5bcf5cd81bce22df6f2998e6e57a2ac7bbfe` | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted and committed |
 | CP2 Design | 2026-12-06 | `6c9ff9689abbf8a79cade6d181f9b467ec6fb1d8` | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
 | CP3 Prototype | 2026-12-06 | `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` | No additional question | Committed the first usable static output unchanged with the first prompt and 17 passing local checks. |
-| CP4 Quality | 2026-12-06 | `c7fc02eb2494249137f8184ea30522e1cc2af52f` | Translation review still needed from author | Added explicit career direction, a contrast-safe text accent, two regression tests, independent review and an honest evidence/launch status. |
+| CP4 Quality | 2026-12-06 | `8eb44136af2dedea8cd553d7892f8a252e80d67e` | User approved cinematic redesign and new Trip Lens concept | Replaced the visual system, expanded truthful content, added the trilingual weighted-score prototype, and added algorithm/accessibility/locale checks. This commit adds the Trip Lens ranking logic; follow-up commits record the reports and submission facts. |
 | CP5 Launch | pending | pending | Not yet | Hosting not configured |
 
 ---
@@ -120,7 +124,10 @@ Every page section, photograph, icon, certificate or external item. **kk / ru / 
 | --- | --- | --- | --- | --- | --- |
 | Name and approved introduction | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied and approved for public website |
 | Information Systems motivation and career direction | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; translated copy requires author's review |
-| Web visual-art interest | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; no extra claims |
+| Database/data-analysis interest and machine-learning study | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author says she studied models; no claim that she trained or deployed a model |
+| Learning-by-doing story about understanding frontend/backend cooperation | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | General learning example; no invented course/project title |
+| Poster and social-media graphic process | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; exact software/tools intentionally not named |
+| Trip Lens interactive prototype | yes | yes | yes | New prototype built for this assignment | Fictional options and example scores; formula visible and clearly described as non-ML |
 | Future travel-site idea (not completed) | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; explicitly labelled future idea |
 | Route-journal CSS illustration and visual system | n/a | n/a | n/a | Created for this assignment; no third-party assets | Original CSS artwork; no external asset licence |
 | GitHub contact link | yes | yes | yes | Author-selected public profile `github.com/ullii04` | Author explicitly approved this contact method |
@@ -163,12 +170,14 @@ A link to the author's public GitHub profile (`https://github.com/ullii04`), sel
 ### 4.1 Sitemap and wireframes
 
 ```text
-One-page route notebook
+One-page cinematic route atlas
 ├── #top (brand link and language switch: kk / ru / en)
-├── #about (introduction and route illustration)
-├── #learning (Information Systems motivation and career direction)
-├── #creative (web graphics interest)
-├── #next (unbuilt travel-site idea)
+├── #about (dramatic name, field statement, original abstract route art)
+├── #learning (Information Systems motivation, career goal, database/data analysis interest)
+├── #learning-story (learning by doing; understanding frontend/backend cooperation)
+├── #creative (poster and social-media graphics process)
+├── #trip-lens (new interactive fictional travel-style matching prototype)
+├── #next (a full travel website remains a future idea)
 └── #contact (public GitHub profile and privacy note)
 ```
 
@@ -188,10 +197,11 @@ One-page route notebook
 
 | | |
 | --- | --- |
-| Page or component structure | One semantic HTML page; locale controls and header; About, Creative interest, Future idea and Contact sections; footer privacy note. CSS owns the visual system; JS owns locale switching and metadata; `translations.js` owns copy. |
+| Page or component structure | One semantic HTML page; sticky locale navigation; dramatic hero and CSS route illustration; Field note, Learning story, Creative process, Trip Lens, future idea and Contact sections; footer privacy note. CSS owns the visual system; `site.js` owns locale switching/metadata; `trip-lens.js` scores the fictional styles; `translations.js` owns all three language dictionaries. |
 | Navigation | Same-page anchors; semantic navigation landmark; language switch stays in the header. |
 | Language switching | JavaScript reads one of three separated dictionaries, updates marked text and document metadata, and restores the currently selected section after switching. |
 | Storage | No database, account, cookies or persistent personal data. The page is static; current language/section may be represented in the URL only. |
+| Trip Lens formula | For each fictional option, `sum(score × weight) / sum(weight)` across budget fit, time fit and discovery (scores 1–5, slider weights 0–5). Equal scores share a rank; zero total weight returns an unranked neutral state. Values are illustrative, not real destination data or the author's actual preferences. |
 
 ### 4.4 Design decisions
 
@@ -199,9 +209,10 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | Custom “open route notebook” visual identity using warm paper tones and CSS route lines | Use a common card-based portfolio template | Original visual metaphor and no template licence burden; requires more hand-written CSS |
+| 1 | Original “night route atlas”: cocoa-black canvas, amber highlights, editorial typography, topographic CSS illustration and dramatic left-aligned name | Keep the light notebook or copy the classmate's centered portrait composition | Stronger cinematic first impression while remaining visually distinct; no personal photo was supplied, so abstract artwork carries the hero |
 | 2 | One page with locale strings in one data module | Three copied language pages | Shared structure is easier to maintain and language switching retains the section; the client-side page needs careful locale rendering |
-| 3 | System fonts and CSS illustration | Remote font/icon service and portrait | No external requests, attribution or image dependency; less photographic personalization until the author supplies a portrait |
+| 3 | System fonts and hand-authored CSS/SVG illustration | Remote font/icon service and portrait | No external request, attribution, tracking or photo dependency; the author can supply a portrait later if she still wants it public |
+| 4 | Trip Lens uses transparent weighted averages over fictional values | Claim a trained ML recommender or add a dependency | Easy to explain and test; it demonstrates preference matching without pretending to be machine learning or real travel advice |
 
 ### 4.5 Reused components
 
@@ -209,7 +220,7 @@ A template, a CSS framework, an icon set, a font, a library. Write `none` in the
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| none | No third-party template, font, framework, icon set, image or JavaScript library planned | Not applicable |
+| none | No third-party template, font, framework, icon set, image or JavaScript library used | Not applicable |
 
 ---
 
@@ -304,6 +315,9 @@ At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` 
 | Motivation | content | Болашақта немен айналыссам да, осы негіз мені алға жетелейді деп сенемін. | Верю, что эта база поможет мне двигаться дальше, чем бы я ни занималась в будущем. | I believe that foundation will help me go further, whatever I choose next. |
 | Career direction | content | Болашақта ақпараттық жүйелер саласында жұмыс істегім келеді. | В будущем я хочу работать в сфере информационных систем. | I want to work in Information Systems in the future. |
 | Web graphics | content | Маған веб-мазмұнға арналған графика жасаған ұнайды. | Мне нравится создавать графику для веб-контента. | I enjoy creating graphics for web content. |
+| Data interest | content | Деректер қоры мен талдауға қызығамын; машиналық оқыту тақырыбында әртүрлі модельдермен таныстым. | Я интересуюсь базами данных и анализом данных; при изучении машинного обучения познакомилась с разными моделями. | I am interested in databases and data analysis; I have studied machine-learning models. |
+| Trip Lens disclaimer | content | Бағыттар мен ұпайлар ойдан алынған; бұл машиналық оқыту емес. | Направления и оценки вымышлены; это не машинное обучение. | The destinations and scores are fictional; this is not machine learning. |
+| Trip Lens preference | button / content | Бюджетке сәйкестік · уақыт икемділігі · жаңалық ашу | Комфорт бюджета · гибкость по времени · новые впечатления | Budget comfort · time flexibility · discovery |
 | Future travel idea | content | Болашақ жоба ретінде зерттеп көргім келеді. | Идея, которую мне хотелось бы исследовать. | A project idea I'd like to explore. |
 | Safe contact | content | Ашық профилімді көру | Открыть мой публичный профиль | Visit my public profile |
 
@@ -312,7 +326,7 @@ At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` 
 | | |
 | --- | --- |
 | How I reviewed the translations (and which tools assisted) | Draft translations were checked for matching keys and UTF-8 in the local tests and rendered in the local browser. **Author's own language review is still pending; do not mark translations as reviewed until I approve the wording.** |
-| How the switch keeps the visitor on the same page | The script updates only text and metadata, keeps the hash, and writes the selected locale to the `lang` query parameter. Browser check: switching at `#next` kept `#next`. |
+| How the switch keeps the visitor on the same page | The script updates localized text, accessible labels and page metadata, keeps the hash, and writes the selected locale to the `lang` query parameter. Browser check: the Trip Lens controls, ranking/status, accessible labels, page title and text changed to Kazakh; URL became `?lang=kk`; a separate hash-preservation test remains covered by the locale harness. |
 | `lang` attribute per language | JavaScript sets `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">` for the selected locale. |
 | UTF-8 and Kazakh letters checked on the deployed site | UTF-8 and the letters ә, ғ, қ, ң, ө, ұ, ү, һ, і were checked in local site content and browser rendering. Deployed check is pending because InfinityFree is not configured. |
 
@@ -330,8 +344,9 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 | AC-02 | FR-02 | T-02, T-13 | PASS |
 | AC-03 | FR-03, FR-04 | T-12, T-13 | PASS |
 | AC-04 | FR-06, FR-07 | T-03, T-04, T-05 | PASS |
-| AC-05 | FR-09, NFR-01 | T-06, T-07 | PASS |
+| AC-05 | FR-09, NFR-01 | T-06, T-07, T-27 | PASS |
 | AC-06 | FR-08, NFR-04 | T-08, T-09, T-12 | PASS |
+| AC-07 | FR-11, NFR-03, NFR-05 | T-22–T-29 | PASS |
 
 ### 7.2 Executed tests
 
@@ -345,22 +360,33 @@ At least 12. **Category:** navigation, language switching, responsive layout, li
 | T-03 | language switching | Run the real locale script with a DOM harness; choose kk | Copy and `<html lang>` update | Kazakh copy and lang applied | PASS | Node 24 VM harness, local |
 | T-04 | language switching | Check localized title, description and accessible names | Metadata and names match selected locale | Locale title/description, nav/contact labels update | PASS | Node VM harness and browser AX tree |
 | T-05 | language switching | Switch at `#next` from kk to ru | Keep section and URL state | Resulting URL remains `?lang=ru#next` | PASS | In-app browser, local |
-| T-06 | responsive layout | Set browser to 320 CSS px and measure document width | No horizontal page overflow | `innerWidth=320`, `scrollWidth=320` | PASS | In-app browser, local |
-| T-07 | responsive layout | Measure mobile nav at 320 CSS px | All nav items fit/wrap; no hidden scroll content | Nav client and scroll widths both 293px; links wrap to two rows | PASS | In-app browser, local |
+| T-06 | responsive layout | Set viewport to exactly 320 CSS px and measure document width after the cinematic revision | No horizontal page overflow | `innerWidth=320`, `documentElement.scrollWidth=320`, and `body.scrollWidth=320` | PASS | In-app browser (Chromium), local |
+| T-07 | responsive layout | Inspect narrow-screen navigation | Navigation remains reachable without expanding page width | Nav is horizontally scrollable inside its own row; document width remains equal to viewport width. | PASS | In-app browser, local |
 | T-08 | links | Inspect internal and GitHub links | Internal targets exist; one approved public contact link | Anchors and public profile link present | PASS | Python unittest, local |
 | T-09 | links | Inspect GitHub link security attributes | New tab uses `noopener noreferrer` | Both attributes are present | PASS | Python unittest, local |
 | T-10 | forms | Check for forms/endpoints | No unintended data collection | No form or remote submission endpoint; omission is intentional | PASS | Python unittest, local |
 | T-11 | accessibility | Check landmarks, skip link, focus and keyboard-native locale controls | Page can be reached and operated without a pointer | Landmarks/skip/focus pass; locale uses native buttons | PASS | Python unittest and browser AX tree |
 | T-12 | privacy/security | Scan site files for student-ID and phone-number patterns; inspect travel-site wording | No detected student-ID/phone patterns; planned project is not claimed as done | No matching patterns; the travel site is explicitly a future idea. This scan does not detect all possible private information. | PASS | Python unittest, local |
 | T-13 | accessibility | Check every locale for required Kazakh letters and all copy values for markup | Script glyphs render; text is plain text for safe insertion | All nine required letters present; no HTML fragments in locale values | PASS | Python unittest, local |
-| T-14 | Chromium browser smoke check | Open page, assets and locale switch in an in-app Chromium browser | Core content and interaction work in the browser | Page loaded and kk/ru/en interaction worked; Safari/Firefox not tested | PASS | In-app browser (Chromium), local |
+| T-14 | Chromium browser smoke check | Open desktop layout and inspect hero illustration, assets and the language switch | Hero and core content render; locale choices work | 1440px desktop screenshot showed the original abstract route artwork and name; Kazakh switch changed title, labels and copy; Safari/Firefox not tested | PASS | In-app browser (Chromium), local |
 | T-15 | translation integrity | Check Russian locale for gendered forms not supplied by the author | Copy avoids assumptions about the author | No tested gendered forms remain | PASS | Python unittest, local |
 | T-16 | error handling | Request unsupported locale `xx` | Fall back to English | English title and lang applied | PASS | Node 24 VM harness, local |
 | T-17 | error handling | Load page without a contact backend/image assets | Page remains usable without remote services | No backend or required external assets; static page rendered | PASS | In-app browser, local |
 | T-18 | maintainability/performance | Check local asset references and dependency policy | No remote scripts/fonts or runtime packages | All runtime assets are local; no package/dependency files | PASS | Python unittest, local |
 | T-19 | deployed-site | Open the public HTTPS site and check its response | A working InfinityFree HTTPS URL is available | Not run: no InfinityFree URL/account/SSL deployment exists | FAIL | Not deployed |
 | T-20 | content/traceability | Check the stated career direction in all three locale dictionaries | Each locale expresses the author's stated wish to work in her field | All three expected statements are present | PASS | Python unittest, local |
-| T-21 | accessibility/contrast | Calculate accent text contrast on both paper backgrounds | Small accent text has at least 4.5:1 contrast | Automated calculation passes after text accent darkening | PASS | Python unittest, local |
+| T-21 | accessibility/contrast | Calculate the retained text-accent token contrast on its tested paper backgrounds | Small accent text has at least 4.5:1 contrast | Automated calculation passes; cinematic text primarily uses cream/muted cream on dark surfaces and amber for larger accents | PASS | Python unittest, local |
+| T-22 | Trip Lens scoring | Evaluate the documented example scores with equal weights | Stable order is slow weekend (4.0), city textures (3.3), mountain air (3.0) | Pure scoring harness returned the expected ranking and 4.0 leader | PASS | Node VM harness, local |
+| T-23 | Trip Lens error handling | Set all three weights to zero | No division by zero or false rank; a neutral prompt appears | Browser showed the localized Kazakh neutral prompt and all three options as unranked | PASS | In-app browser (Chromium), local |
+| T-24 | Trip Lens scoring | Give two options the same weighted score | Equal results share a rank | Harness returned rank 1 for both tied options | PASS | Node VM harness, local |
+| T-25 | Trip Lens accessibility | Inspect each native slider and the result summary | Controls have localized accessible names; announcements are polite and debounced | Browser accessibility tree exposed three named sliders, a visually hidden polite live announcer, and a separate visible status | PASS | In-app browser (Chromium), local |
+| T-26 | Trip Lens localization | Switch the interactive section to Kazakh, then Russian | Labels, aria names, card names, score state and prompt localize without resetting preferences/hash | Kazakh and Russian values appeared in labels/status; weights `0,1,1` and `#trip-lens` persisted across the Russian switch | PASS | In-app browser (Chromium), local |
+| T-27 | responsive layout | Measure document and body width at exactly 320 CSS px | No page-level horizontal scrolling | `innerWidth=320`, `documentElement.scrollWidth=320`, `body.scrollWidth=320` | PASS | In-app browser (Chromium), local |
+| T-28 | Trip Lens presentation/accessibility | Inspect DOM order after default ranking | Screen-reader reading order matches visible ranking | The list DOM is reordered to Slow weekend (rank 1), City textures (2), Mountain air (3) | PASS | In-app browser (Chromium), local |
+| T-29 | Trip Lens interaction | Set budget=0, time=1, discovery=1 | A three-way 3.5/5 tie receives shared rank 1 and a localized summary explains the tie | All options displayed `Match 1`, `3.5 / 5`; status named City textures, Mountain air and Slow weekend | PASS | In-app browser (Chromium), local |
+| T-30 | accessibility/contrast | Calculate cream, muted cream and amber text contrast on the night canvas | Each text color is at least 4.5:1 | Contrast ratios: cream 15.35:1, muted cream 9.20:1, amber 8.54:1 | PASS | Python unittest, local |
+| T-31 | Trip Lens regression | Check that ranked DOM changes with result order and ties stay stable | The visual list and screen-reader order remain aligned | Regression test confirms results are appended to the list in sorted order and CSS visual reordering is disabled | PASS | Python unittest, local |
+| T-32 | mobile readability | Inspect card-description font size and layout at 320 CSS px | Secondary route descriptions remain readable without widening the page | Description text is 16px; document and body widths remain 320px | PASS | In-app browser (Chromium), local |
 
 ### 7.3 Automated checks
 
@@ -368,21 +394,26 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| `python -m unittest discover -s tests -p test_site.py -v` | 21 local site/locale/privacy/behavior assertions | PASS, 21 tests, 0 failures |
+| `python -m unittest discover -s tests -p test_site.py -v` | 29 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, cinematic layout and three-language prototype copy | PASS, 29 tests, 0 failures |
 | Python `html.parser` | Parse the UTF-8 HTML document | Parsed `site/index.html` successfully |
 | HTML Tidy (`tidy -qe -errors`) | Local HTML syntax check | Exit 2; this installed legacy Tidy does not recognize HTML5 elements such as `header`, `nav`, `main`, `section` and inline SVG, so it is not a valid HTML5 conformance verdict |
-| `python tests/check_tsis.py --json` | 26 assignment checks against this folder | Latest run: 18 PASS, 8 FAIL, 0 ERROR; failing IDs: E1, E2, A1, L1, L4, L13, L14, L15 |
+| `python tests/check_tsis.py` | 26 assignment checks against this folder | Latest CP4 run: 20 PASS, 6 FAIL, 0 ERROR. Remaining failures are E1, E2, A1, L4, L14 and L15; its user-test count is a false positive because the browser test was run by the implementer. |
+| `python tests/validate_submission.py` | Submission metadata shape and declared counts | 12 PASS, 2 FAIL: D3 remains blank to obey the no-student-ID rule; D7 awaits the real HTTPS URL, launch commit, tag and date. |
 | Lighthouse, W3C Nu Validator, axe, link checker | Not run | No hosted URL; no suitable HTML5/axe validator configured locally. Deployed checking remains for CP5. |
 
 ```text
-Local site suite: Ran 21 tests in 0.247s — OK
+Local site suite: Ran 29 tests — OK
 Python HTMLParser: parsed site/index.html successfully
 Tidy: exit 2; reports HTML5 semantic elements and SVG as unrecognized.
+Assignment checker: 20 PASS, 6 FAIL, 0 ERROR. It counts an implementer-run browser check as one “user test”, not a classmate test.
+Submission validator: 12 PASS, 2 FAIL (student ID intentionally omitted; launch details pending).
 ```
 
 ### 7.4 Manual user test
 
 With at least one other person. Their role, not their name.
+
+**Not performed.** The Codex operator exercised the browser manually, but that is not a test with another person. The assignment checker currently counts a browser interaction as one user test; this is a false positive for the manual-classmate-test requirement. A classmate still needs to try all three languages, Trip Lens and a phone-width layout.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
@@ -411,8 +442,8 @@ What the assistant received, instead of a vague prompt.
 | --- | --- |
 | Requirements | Supplied TSIS #01 handout and README; documented FR/NFR/stories and acceptance criteria in §2. |
 | Repository map | Public `ullii04/se-practice`; work is confined to the top-level `tsis-01/` folder, with static site files in `site/`. |
-| Constraints | Three locales, original light-brown/open design, only facts the author approved, travel site not yet made, no ID/address/phone/grades/documents, no unapproved third-party content, no cost, no credentials. |
-| Relevant files | `site/index.html`, `site/assets/css/site.css`, `site/assets/data/translations.js`, `site/assets/js/site.js`, `tests/test_site.py`, `report.md`, and design sources. |
+| Constraints | Three locales, original cinematic direction in cocoa/amber/cream, only facts the author approved, full travel site not yet made, new prototype disclosed as fictional weighted math rather than ML, no ID/address/phone/grades/documents, no unapproved third-party content, no paid tokens, no credentials. |
+| Relevant files | `site/index.html`, `site/assets/css/site.css`, `site/assets/data/translations.js`, `site/assets/js/site.js`, `site/assets/js/trip-lens.js`, `tests/test_site.py`, `tests/trip_lens_harness.cjs`, `report.md`, and design sources. |
 
 ### 8.2 The agentic review
 
@@ -425,11 +456,11 @@ file locations, items you could not assess, and concrete evidence-based recommen
 you ran the tests; do not claim unverified behavior.
 ```
 
-Review outcome: important findings were (1) state the author's field-related career direction explicitly, (2) use a text accent with at least 4.5:1 contrast for normal-sized text, and (3) make the privacy test's narrow scan scope explicit. Minor findings were to label the browser test specifically as Chromium and to leave translation accuracy, classmate usability, and deployment for human verification. The reviewer did not run the tests.
+The final review of the cinematic version identified one important issue: CSS visual sorting made screen-reader card order differ from the visible ranks. I changed the implementation to reorder the actual list DOM, retain original order for ties, and let assistive technology encounter the same ranking. The reviewer also recommended increasing Trip Lens option descriptions and limiting the learning story to frontend/backend cooperation. I increased the option descriptions to 16px. I corrected the learning copy to remove any claim that issues happened specifically between frontend and backend. The reviewer's broader recommendation to remove mention of handling related problems was rejected: the author's answer explicitly says she learned how to handle related problems while learning website work. The final reviewer did not run tests or independently inspect a browser. Translation accuracy, classmate usability and deployment remain human checks.
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
+The rubric asks for at least 3 `accepted`, 1 `corrected` and 1 `rejected`. The table records the author's actual decision on each review point, including the evidence-based disagreement about whether to omit her problem-handling experience.
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
@@ -437,7 +468,10 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | 2 | Darken small text accents to meet WCAG AA contrast | accepted | Decorative terracotta remains, while small text uses a darker text-specific token. | `site.css` token `--terracotta-ink`; T-21 computes contrast on both paper colors |
 | 3 | State the privacy scanner's exact scope and label T-14 as a Chromium check | accepted | Prevents overstating automated privacy coverage or cross-browser verification. | T-12 and T-14 wording in §7.2 |
 | 4 | Add a regression check for career-direction copy in all locales | accepted | Makes the content correction traceable and repeatable. | `test_site.py`, T-20 |
-| 5 | Reject one review suggestion | none | The independent reviewer explicitly reported no rejected recommendations; inventing a rejection would misrepresent the review. This assignment criterion remains incomplete. | Reviewer outcome above |
+| 5 | Make screen-reader order match the visible Trip Lens ranking | accepted | Reordering the actual list DOM keeps visual order and assistive reading order aligned; stable option order is retained for ties. | `trip-lens.js`; T-28, T-31 |
+| 6 | Increase the size of Trip Lens option descriptions | accepted | These descriptions explain the fictional routes, so they now use 16px text on desktop and mobile. | `site.css`; browser review and 320px layout check |
+| 7 | Avoid claiming problems happened between frontend/backend parts | corrected | Removed the unsupported relationship between the two components while preserving the author's statement that she learned to handle related problems. | `translations.js` and English HTML fallback; user answer summarized in §3.1 |
+| 8 | Omit the author's problem-handling experience and say only that she learned the components cooperate | rejected | The author's own answer explicitly includes learning how to handle related problems; removing this would discard truthful, user-provided content. The copy now connects it generally to learning website work and does not say problems occurred between the components. | User answer summarized in §3.1; revised `learningByDoing` in all locales |
 
 ---
 
@@ -472,12 +506,13 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| T-19 / deployed-site checks | FAIL: no public HTTPS deployment, therefore no deployed locale/navigation/asset/form/mobile checks. |
-| E1-E2 / launch screenshots | ERROR: no deployed desktop/mobile or locale screenshots captured. |
-| A1 / six complete AI exchanges | ERROR: the chat provides no raw transcript export; do not fabricate complete prompt/response pairs. |
-| L13 / one rejected review recommendation | FAIL: the reviewer explicitly rejected none; fabricating a rejection would be inaccurate. |
-| L15 / 400–600-word reflection | ERROR: the required reflection must be the student's own writing. |
-| L11 / classmate user test | ERROR: no classmate test has been performed. |
+| E1 / deployed desktop and mobile screenshots | FAIL: the site is not deployed, so no launch screenshots exist. |
+| E2 / screenshots in all three languages | FAIL: deployed locale screenshots do not exist. |
+| A1 / six complete AI exchanges | FAIL: the chat provides no raw transcript export; do not fabricate complete prompt/response pairs. |
+| L4 / CP5 checkpoint record | FAIL until the actual launch date, commit hash and change summary are recorded. |
+| L14 / deployment and launch | FAIL: no public HTTPS URL, final launch commit, release tag or deployed checks exist. |
+| L15 / 400–600-word reflection | FAIL: the required reflection must be the student's own writing. |
+| Classmate user test | Still incomplete: browser interaction by the implementation agent is not the required test with another person; the checker currently misclassifies it. |
 | Translation review | Pending author action; no claim of self-review is made. |
 
 ---
