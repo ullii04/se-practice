@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as index.html
+    participant App as assets/js/site.js
+    participant Copy as assets/data/translations.js
+    Visitor->>Page: Open page or select language
+    Page->>App: Initialize selected locale and current section
+    App->>Copy: Read locale dictionary (kk, ru or en)
+    Copy-->>App: Return translated copy and metadata
+    App->>Page: Render labels, content, lang, title and description
+    Visitor->>Page: Select another locale
+    Page->>App: Request locale change
+    App->>Copy: Read selected locale dictionary
+    Copy-->>App: Return localized content
+    App->>Page: Update content and metadata, preserve current section

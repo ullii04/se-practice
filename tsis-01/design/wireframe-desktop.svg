@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000" role="img" aria-labelledby="title desc">
+<title id="title">Desktop wireframe — open route notebook</title>
+<desc id="desc">Low fidelity layout with a top navigation bar, spacious name-led hero and route illustration, Information Systems story, creative interest, future travel idea, and GitHub contact.</desc>
+<rect width="1440" height="1000" fill="#f3ecdf"/>
+<rect x="80" y="35" width="1280" height="74" rx="12" fill="#fffaf0" stroke="#6e5946"/>
+<text x="108" y="81" font-family="sans-serif" font-size="24" fill="#35291f">EU · route notes</text>
+<text x="760" y="80" font-family="sans-serif" font-size="18" fill="#35291f">About　 Learning　 Next idea　 Contact</text>
+<rect x="1190" y="52" width="146" height="40" rx="20" fill="#eadcc8"/><text x="1205" y="78" font-family="sans-serif" font-size="15" fill="#35291f">KK　 RU　 EN</text>
+<rect x="80" y="140" width="1280" height="360" rx="20" fill="#e9dcc8"/>
+<text x="125" y="212" font-family="sans-serif" font-size="15" letter-spacing="3" fill="#835d43">INFORMATION SYSTEMS · OPEN NOTEBOOK</text>
+<text x="125" y="285" font-family="serif" font-size="48" fill="#35291f">Elshibai Ulzhalgas</text>
+<text x="125" y="337" font-family="sans-serif" font-size="22" fill="#49392d">I love the way my field grows how I learn,</text>
+<text x="125" y="369" font-family="sans-serif" font-size="22" fill="#49392d">think and work — and I want to take that foundation</text>
+<text x="125" y="401" font-family="sans-serif" font-size="22" fill="#49392d">into a career in my field.</text>
+<path d="M880 400 C960 360 915 290 1010 274 S1120 350 1210 266 S1290 250 1310 205" fill="none" stroke="#a96348" stroke-width="4" stroke-dasharray="10 9"/>
+<circle cx="880" cy="400" r="12" fill="#a96348"/><circle cx="1010" cy="274" r="12" fill="#a96348"/><circle cx="1210" cy="266" r="12" fill="#a96348"/><circle cx="1310" cy="205" r="12" fill="#a96348"/>
+<text x="863" y="442" font-family="sans-serif" font-size="15" fill="#49392d">learning</text><text x="995" y="248" font-family="sans-serif" font-size="15" fill="#49392d">systems</text><text x="1185" y="302" font-family="sans-serif" font-size="15" fill="#49392d">next</text>
+<rect x="80" y="530" width="610" height="210" rx="18" fill="#fffaf0" stroke="#b7a58e"/>
+<text x="112" y="578" font-family="serif" font-size="29" fill="#35291f">A field I believe in</text><text x="112" y="621" font-family="sans-serif" font-size="18" fill="#49392d">Information Systems helps me grow my learning,</text><text x="112" y="650" font-family="sans-serif" font-size="18" fill="#49392d">professional and work abilities.</text>
+<rect x="720" y="530" width="640" height="210" rx="18" fill="#f1e4d6" stroke="#b7a58e"/>
+<text x="752" y="578" font-family="serif" font-size="29" fill="#35291f">Making the web feel clear</text><text x="752" y="621" font-family="sans-serif" font-size="18" fill="#49392d">I enjoy web visual-art work. My visual notes bring</text><text x="752" y="650" font-family="sans-serif" font-size="18" fill="#49392d">that interest into this original page.</text>
+<rect x="80" y="770" width="1280" height="150" rx="18" fill="#d8e0d2" stroke="#9aab92"/>
+<text x="112" y="820" font-family="serif" font-size="28" fill="#35291f">On my horizon · a travel website</text><text x="112" y="860" font-family="sans-serif" font-size="18" fill="#49392d">A future project idea, not a completed project.</text>
+<text x="1100" y="870" font-family="sans-serif" font-size="18" fill="#35291f">Find me on GitHub ↗</text>
+</svg>

@@ -1,0 +1,14 @@
+flowchart TB
+    Visitor[Visitor]
+    subgraph StaticSite[Static site on InfinityFree]
+      HTML[index.html<br/>semantic page and landmarks]
+      CSS[assets/css/site.css<br/>route-journal visual system]
+      JS[assets/js/site.js<br/>navigation and locale behavior]
+      DICT[assets/data/translations.js<br/>kk · ru · en content]
+      CONTACT[Public GitHub profile link]
+    end
+    Visitor --> HTML
+    HTML --> CSS
+    HTML --> JS
+    JS --> DICT
+    HTML --> CONTACT

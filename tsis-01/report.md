@@ -102,8 +102,8 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-06 | pending | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted; commit not created yet |
-| CP2 Design | pending | pending | Visual direction; author approved the open route-notebook concept | Wireframes and diagrams not created yet |
+| CP1 Requirements | 2026-12-06 | `ebdf5bcf5cd81bce22df6f2998e6e57a2ac7bbfe` | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted; commit not created yet |
+| CP2 Design | 2026-12-06 | pending | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
 | CP3 Prototype | pending | pending | Not yet | First output not yet produced |
 | CP4 Quality | pending | pending | Not yet | Not yet tested/reviewed |
 | CP5 Launch | pending | pending | Not yet | Hosting not configured |
