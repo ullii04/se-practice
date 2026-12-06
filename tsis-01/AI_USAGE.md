@@ -1,38 +1,26 @@
 # AI Usage Disclosure — TSIS #01
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced. Every claim on your website is yours.
+This assignment used generative AI at level D (AI-integrated). The student remains responsible for
+reviewing the facts, translations, code, test evidence and every submitted claim.
 
 | Tool / platform | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | first version (Task 4) | |
-| | | agentic review (Task 7) | |
-| | | translations (Task 5), if any | |
-| | | | |
+| OpenAI Codex desktop | Exact model and account plan not displayed | Requirements, design, first version and implementation iterations | `report.md`, `site/`, `design/`, `tests/` |
+| OpenAI Codex desktop agentic review | Exact model and account plan not displayed | Read-only code review; recommendations verified in this workspace | `report.md`, `site/`, `tests/` |
+| OpenAI Codex desktop | Exact model and account plan not displayed | Draft translations based on author-provided facts; review by the author is still pending | `site/assets/data/translations.js` |
 
-**I used only free plans and free tokens; I bought no subscription, host or domain:** yes / no
+## Owner declarations — not yet signed
 
-**Every fact about me on the website is true, and I checked every sentence the AI wrote about me:** yes / no
+- **Only free plans/tokens were used; nothing was purchased:** Not verified. No separate purchase was made for this task, but the Codex account plan is not displayed in this environment.
+- **Every personal fact is true and every sentence was personally checked:** The biographical facts and career direction are based on the author's answers. The author has not yet reviewed the final translated copy.
+- **No student ID, home address, phone, grades or documents are published:** Checked in the site source; student ID is intentionally omitted from this public repository because the task explicitly forbids publishing it.
+- **Permission for details/photos about other people:** No other people or their photos/details are included.
+- **Translations reviewed by the author:** Pending; do not declare yes yet.
+- **Agentic findings verified before acting:** Findings were inspected and code changes were checked locally; the student should review and understand them before signing.
+- **Prompts, responses and test results are verbatim/complete:** No. The full chat transcript was not available for export; `ai-evidence.md` documents this limitation instead of fabricating exchanges. Test results transcribed in `report.md` were observed locally.
+- **No credentials in `tsis-01/`:** Checked; the static site has no account credentials.
 
-**No student ID, home address, phone number, grades or documents are published:** yes / no
+**Anything I accepted from AI without fully understanding it:** The student must complete this answer after reviewing the source before defence.
 
-**I have permission for every photo or detail about another person on the site:** yes / no
-
-**I reviewed every translation myself; automated translation only assisted:** yes / no
-
-**Every important finding of the agentic review was verified by me before I acted on it:** yes / no
-
-**The requirements, the privacy decisions, the design decisions, the test verdicts, the review
-decisions and the reflection are my own judgement, written by me:** yes / no
-
-**Every prompt and response in ai-evidence.md is pasted unedited, and every test result in report.md
-was observed:** yes / no
-
-**No credentials of any kind (hosting, e-mail, platform, test accounts) are anywhere in `tsis-01/`:** yes / no
-
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. You will be asked to explain your code at the defence. -->
-
-Signed: <your name>
-Date:
+**Signed:** Pending student review and signature  
+**Date:** Pending

@@ -29,6 +29,17 @@ def locale_copy():
     return json.loads(source[len(prefix):].rstrip()[:-1])
 
 
+def relative_luminance(hex_color: str) -> float:
+    rgb = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    linear = [channel / 12.92 if channel <= .04045 else ((channel + .055) / 1.055) ** 2.4 for channel in rgb]
+    return sum(weight * channel for weight, channel in zip((.2126, .7152, .0722), linear))
+
+
+def contrast_ratio(first: str, second: str) -> float:
+    light, dark = sorted((relative_luminance(first), relative_luminance(second)), reverse=True)
+    return (light + .05) / (dark + .05)
+
+
 class Markup(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -40,6 +51,7 @@ class Markup(HTMLParser):
         self.forms = 0
         self.landmarks = set()
         self.copy_keys = set()
+        self.aria_keys = set()
         self.locale_buttons = 0
         self.skip_link = False
 
@@ -62,6 +74,8 @@ class Markup(HTMLParser):
             self.landmarks.add(tag)
         if a.get("data-copy"):
             self.copy_keys.add(a["data-copy"])
+        if a.get("data-aria"):
+            self.aria_keys.add(a["data-aria"])
         if a.get("data-language"):
             self.locale_buttons += 1
 
@@ -106,12 +120,33 @@ class PortfolioTests(unittest.TestCase):
         for char in "әғқңөүұһі":
             self.assertIn(char, joined.lower())
 
+    def test_russian_copy_does_not_assume_unprovided_gender(self):
+        joined = " ".join(str(value) for value in self.copy["ru"].values())
+        self.assertNotRegex(joined, r"\b(?:создавала|занималась|рада|сама)\b")
+
+    def test_professional_direction_matches_author_statement_in_every_language(self):
+        self.assertIn("ақпараттық жүйелер саласында жұмыс істе", self.copy["kk"]["careerDirection"].lower())
+        self.assertIn("работать в сфере информационных систем", self.copy["ru"]["careerDirection"].lower())
+        self.assertIn("work in Information Systems", self.copy["en"]["careerDirection"])
+
+    def test_small_text_accent_meets_wcag_aa_contrast_on_paper_surfaces(self):
+        accent_match = re.search(r"--terracotta-ink:\s*(#[0-9a-fA-F]{6})", self.css)
+        self.assertIsNotNone(accent_match, "define a contrast-safe text accent")
+        accent = accent_match.group(1)
+        for background in ("#f3ecdf", "#fffaf0"):
+            self.assertGreaterEqual(contrast_ratio(accent, background), 4.5, f"{accent} on {background}")
+
     def test_all_rendered_copy_keys_exist_in_each_locale(self):
         self.assertGreater(len(self.markup.copy_keys), 0)
         for key in self.markup.copy_keys:
             for locale in ("kk", "ru", "en"):
                 self.assertIn(key, self.copy[locale], f"missing {locale}.{key}")
 
+    def test_accessible_names_are_localized_in_every_locale(self):
+        self.assertTrue({"homeAria", "navigationLabel", "languageLabel", "ideaLabel", "contactAria"}.issubset(self.markup.aria_keys))
+        for key in self.markup.aria_keys:
+            for locale in ("kk", "ru", "en"):
+                self.assertIn(key, self.copy[locale], f"missing accessible name {locale}.{key}")
 
     def test_locale_controls_are_keyboard_native_buttons(self):
         self.assertGreaterEqual(self.markup.locale_buttons, 3)
@@ -160,6 +195,9 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(result["afterKazakh"]["title"], self.copy["kk"]["pageTitle"])
         self.assertEqual(result["afterKazakh"]["description"], self.copy["kk"]["pageDescription"])
         self.assertEqual(result["afterKazakh"]["text"], self.copy["kk"]["heroLead"])
+        self.assertEqual(result["afterKazakh"]["navigationLabel"], self.copy["kk"]["navigationLabel"])
+        self.assertEqual(result["afterKazakh"]["languageLabel"], self.copy["kk"]["languageLabel"])
+        self.assertEqual(result["afterKazakh"]["contactAria"], self.copy["kk"]["contactAria"])
 
     def test_supported_locale_lookup_has_safe_fallback(self):
         result = self.run_locale_harness()

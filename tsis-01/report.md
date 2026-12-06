@@ -102,10 +102,10 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-06 | `ebdf5bcf5cd81bce22df6f2998e6e57a2ac7bbfe` | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted; commit not created yet |
-| CP2 Design | 2026-12-06 | pending | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
-| CP3 Prototype | pending | pending | Not yet | First output not yet produced |
-| CP4 Quality | pending | pending | Not yet | Not yet tested/reviewed |
+| CP1 Requirements | 2026-12-06 | `ebdf5bcf5cd81bce22df6f2998e6e57a2ac7bbfe` | Public name, truthful content and contact preferences; author supplied them | Requirements baseline drafted and committed |
+| CP2 Design | 2026-12-06 | `6c9ff9689abbf8a79cade6d181f9b467ec6fb1d8` | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
+| CP3 Prototype | 2026-12-06 | `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` | No additional question | Committed the first usable static output unchanged with the first prompt and 17 passing local checks. |
+| CP4 Quality | 2026-12-06 | pending | Translation review still needed from author | Added explicit career direction, a contrast-safe text accent, two regression tests and independent review; awaiting final CP4 commit. |
 | CP5 Launch | pending | pending | Not yet | Hosting not configured |
 
 ---
@@ -118,10 +118,10 @@ Every page section, photograph, icon, certificate or external item. **kk / ru / 
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Name and approved introduction | planned | planned | planned | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied and approved for public website |
-| Information Systems motivation and career direction | planned | planned | planned | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; translated copy requires author's review |
-| Web visual-art interest | planned | planned | planned | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; no extra claims |
-| Future travel-site idea (not completed) | planned | planned | planned | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; explicitly labelled future idea |
+| Name and approved introduction | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied and approved for public website |
+| Information Systems motivation and career direction | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; translated copy requires author's review |
+| Web visual-art interest | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; no extra claims |
+| Future travel-site idea (not completed) | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; explicitly labelled future idea |
 | Route-journal CSS illustration and visual system | n/a | n/a | n/a | Created for this assignment; no third-party assets | Original CSS artwork; no external asset licence |
 | GitHub contact link | yes | yes | yes | Author-selected public profile `github.com/ullii04` | Author explicitly approved this contact method |
 | Portrait | n/a | n/a | n/a | Not supplied | Not used |
@@ -163,8 +163,13 @@ A link to the author's public GitHub profile (`https://github.com/ullii04`), sel
 ### 4.1 Sitemap and wireframes
 
 ```text
-One page: #top → #about → #creative → #future → #contact
-Language switch (kk / ru / en) remains available in the page header.
+One-page route notebook
+├── #top (brand link and language switch: kk / ru / en)
+├── #about (introduction and route illustration)
+├── #learning (Information Systems motivation and career direction)
+├── #creative (web graphics interest)
+├── #next (unbuilt travel-site idea)
+└── #contact (public GitHub profile and privacy note)
 ```
 
 | Wireframe | File in `design/` |
@@ -212,9 +217,9 @@ A template, a CSS framework, an icon set, a font, a library. Write `none` in the
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** CP3 commit will be recorded in the next checkpoint update; the output is the initial static site under `site/` at CP3.
+**First usable output, committed unchanged:** `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` (CP3).
 
-The exact first prompt in this Codex session:
+The first user prompt in this task was the assignment request quoted below. It is preserved here as the initial prompt; no separate raw assistant-turn transcript is available in the chat export.
 
 ```text
 TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
@@ -274,7 +279,7 @@ What you looked for, and what you found and removed. `none found` is a result wh
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | No unused libraries or build files: checked the `site/` tree; it contains only the HTML, one stylesheet, two local scripts/data files and instructions. |
+| Unused code | Removed the starter `site/.gitkeep`; no unused libraries or build files remain. |
 | Placeholder text | No `Lorem ipsum`, `TODO`, `FIXME` or sample-name strings found in `site/`; checked with `rg`. |
 | Fabricated claims | None found when checked against the author's approved facts; the travel website is explicitly labelled as a future, unbuilt idea. |
 | Exposed secrets | No credentials or prohibited data found by searching site files; site has no backend, form, or analytics. |
@@ -297,6 +302,7 @@ At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` 
 | Page title | metadata | Elshibai Ulzhalgas — Ашық бағыт дәптері | Elshibai Ulzhalgas — Открытый маршрут | Elshibai Ulzhalgas — Open route notes |
 | Introduction | content | Қызығушылықтың өз бағыты бар. Мен өз мамандығымды — ақпараттық жүйелерді жақсы көремін. | У любопытства есть свой маршрут. Я люблю свою специальность — информационные системы. | Curiosity has a route. I love Information Systems. |
 | Motivation | content | Болашақта немен айналыссам да, осы негіз мені алға жетелейді деп сенемін. | Верю, что эта база поможет мне двигаться дальше, чем бы я ни занималась в будущем. | I believe that foundation will help me go further, whatever I choose next. |
+| Career direction | content | Болашақта ақпараттық жүйелер саласында жұмыс істегім келеді. | В будущем я хочу работать в сфере информационных систем. | I want to work in Information Systems in the future. |
 | Web graphics | content | Маған веб-мазмұнға арналған графика жасаған ұнайды. | Мне нравится создавать графику для веб-контента. | I enjoy creating graphics for web content. |
 | Future travel idea | content | Болашақ жоба ретінде зерттеп көргім келеді. | Идея, которую мне хотелось бы исследовать. | A project idea I'd like to explore. |
 | Safe contact | content | Ашық профилімді көру | Открыть мой публичный профиль | Visit my public profile |
@@ -320,33 +326,41 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 | T-02, T-03, T-04 | PASS |
+| AC-02 | FR-02 | T-02, T-13 | PASS |
+| AC-03 | FR-03, FR-04 | T-12, T-13 | PASS |
+| AC-04 | FR-06, FR-07 | T-03, T-04, T-05 | PASS |
+| AC-05 | FR-09, NFR-01 | T-06, T-07 | PASS |
+| AC-06 | FR-08, NFR-04 | T-08, T-09, T-12 | PASS |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
+At least 12. **Category:** navigation, language switching, responsive layout, links, forms, accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
 **Result:** `PASS` or `FAIL`, as observed.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Inspect same-page nav anchors and target IDs | Each nav link targets a page section | Required targets present | PASS | Python unittest, local |
+| T-02 | language switching | Compare all locale keys and renderable copy keys | kk/ru/en dictionaries match | All keys match | PASS | Python unittest, local |
+| T-03 | language switching | Run the real locale script with a DOM harness; choose kk | Copy and `<html lang>` update | Kazakh copy and lang applied | PASS | Node 24 VM harness, local |
+| T-04 | language switching | Check localized title, description and accessible names | Metadata and names match selected locale | Locale title/description, nav/contact labels update | PASS | Node VM harness and browser AX tree |
+| T-05 | language switching | Switch at `#next` from kk to ru | Keep section and URL state | Resulting URL remains `?lang=ru#next` | PASS | In-app browser, local |
+| T-06 | responsive layout | Set browser to 320 CSS px and measure document width | No horizontal page overflow | `innerWidth=320`, `scrollWidth=320` | PASS | In-app browser, local |
+| T-07 | responsive layout | Measure mobile nav at 320 CSS px | All nav items fit/wrap; no hidden scroll content | Nav client and scroll widths both 293px; links wrap to two rows | PASS | In-app browser, local |
+| T-08 | links | Inspect internal and GitHub links | Internal targets exist; one approved public contact link | Anchors and public profile link present | PASS | Python unittest, local |
+| T-09 | links | Inspect GitHub link security attributes | New tab uses `noopener noreferrer` | Both attributes are present | PASS | Python unittest, local |
+| T-10 | forms | Check for forms/endpoints | No unintended data collection | No form or remote submission endpoint; omission is intentional | PASS | Python unittest, local |
+| T-11 | accessibility | Check landmarks, skip link, focus and keyboard-native locale controls | Page can be reached and operated without a pointer | Landmarks/skip/focus pass; locale uses native buttons | PASS | Python unittest and browser AX tree |
+| T-12 | privacy/security | Scan site files for student-ID and phone-number patterns; inspect travel-site wording | No detected student-ID/phone patterns; planned project is not claimed as done | No matching patterns; the travel site is explicitly a future idea. This scan does not detect all possible private information. | PASS | Python unittest, local |
+| T-13 | accessibility | Check every locale for required Kazakh letters and all copy values for markup | Script glyphs render; text is plain text for safe insertion | All nine required letters present; no HTML fragments in locale values | PASS | Python unittest, local |
+| T-14 | Chromium browser smoke check | Open page, assets and locale switch in an in-app Chromium browser | Core content and interaction work in the browser | Page loaded and kk/ru/en interaction worked; Safari/Firefox not tested | PASS | In-app browser (Chromium), local |
+| T-15 | translation integrity | Check Russian locale for gendered forms not supplied by the author | Copy avoids assumptions about the author | No tested gendered forms remain | PASS | Python unittest, local |
+| T-16 | error handling | Request unsupported locale `xx` | Fall back to English | English title and lang applied | PASS | Node 24 VM harness, local |
+| T-17 | error handling | Load page without a contact backend/image assets | Page remains usable without remote services | No backend or required external assets; static page rendered | PASS | In-app browser, local |
+| T-18 | maintainability/performance | Check local asset references and dependency policy | No remote scripts/fonts or runtime packages | All runtime assets are local; no package/dependency files | PASS | Python unittest, local |
+| T-19 | deployed-site | Open the public HTTPS site and check its response | A working InfinityFree HTTPS URL is available | Not run: no InfinityFree URL/account/SSL deployment exists | FAIL | Not deployed |
+| T-20 | content/traceability | Check the stated career direction in all three locale dictionaries | Each locale expresses the author's stated wish to work in her field | All three expected statements are present | PASS | Python unittest, local |
+| T-21 | accessibility/contrast | Calculate accent text contrast on both paper backgrounds | Small accent text has at least 4.5:1 contrast | Automated calculation passes after text accent darkening | PASS | Python unittest, local |
 
 ### 7.3 Automated checks
 
@@ -354,10 +368,16 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| `python -m unittest discover -s tests -p test_site.py -v` | 21 local site/locale/privacy/behavior assertions | PASS, 21 tests, 0 failures |
+| Python `html.parser` | Parse the UTF-8 HTML document | Parsed `site/index.html` successfully |
+| HTML Tidy (`tidy -qe -errors`) | Local HTML syntax check | Exit 2; this installed legacy Tidy does not recognize HTML5 elements such as `header`, `nav`, `main`, `section` and inline SVG, so it is not a valid HTML5 conformance verdict |
+| `python tests/check_tsis.py --json` | 26 assignment checks against this folder | Latest run: 18 PASS, 8 FAIL, 0 ERROR; failing IDs: E1, E2, A1, L1, L4, L13, L14, L15 |
+| Lighthouse, W3C Nu Validator, axe, link checker | Not run | No hosted URL; no suitable HTML5/axe validator configured locally. Deployed checking remains for CP5. |
 
 ```text
-(paste here)
+Local site suite: Ran 21 tests in 0.247s — OK
+Python HTMLParser: parsed site/index.html successfully
+Tidy: exit 2; reports HTML5 semantic elements and SVG as unrecognized.
 ```
 
 ### 7.4 Manual user test
@@ -366,18 +386,18 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Pending — not performed yet | A classmate should switch all three languages, navigate to the future idea and inspect the page at phone width | No observation has been collected yet | No correction can be attributed to another tester yet |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Pending | Local preview is HTTP; public InfinityFree URL and certificate are not set up. |
+| Input validation | No user-input form | Deliberately no form or backend; no data is collected. Unsupported locale safely falls back to English. |
+| Secret handling | Pass locally | No credentials are needed or present in site files; hosting credentials must remain outside Git. |
+| Authentication (`none`, or the threat model) | none | Public portfolio content only; no private area or login. |
+| Graceful failure | Pass locally | Unknown locale falls back to English; no external media or form endpoint is required. |
+| Backup of source files | Pass for current source | Checkpoint source is in the open `tsis-01` GitHub PR branch; keep a local copy as well. |
 
 ---
 
@@ -389,19 +409,16 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Supplied TSIS #01 handout and README; documented FR/NFR/stories and acceptance criteria in §2. |
+| Repository map | Public `ullii04/se-practice`; work is confined to the top-level `tsis-01/` folder, with static site files in `site/`. |
+| Constraints | Three locales, original light-brown/open design, only facts the author approved, travel site not yet made, no ID/address/phone/grades/documents, no unapproved third-party content, no cost, no credentials. |
+| Relevant files | `site/index.html`, `site/assets/css/site.css`, `site/assets/data/translations.js`, `site/assets/js/site.js`, `tests/test_site.py`, `report.md`, and design sources. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+The independent read-only reviewer was asked to inspect the local `tsis-01/` tree against requirements, privacy/security, accessibility and maintainability, then return strengths, prioritized findings with file locations, declined-to-judge items, and evidence-based recommendations. The exact dispatch text was not retained as a separate transcript, so this description is not represented as a verbatim quote.
 
-```text
-(paste here)
-```
+Review outcome: important findings were (1) state the author's field-related career direction explicitly, (2) use a text accent with at least 4.5:1 contrast for normal-sized text, and (3) make the privacy test's narrow scan scope explicit. Minor findings were to label the browser test specifically as Chromium and to leave translation accuracy, classmate usability, and deployment for human verification. The reviewer did not run the tests.
 
 ### 8.3 Suggestions and decisions
 
@@ -409,11 +426,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | State the real future career direction in each locale | corrected | Added the author's actual wish to work in Information Systems; no narrower job title was invented. | `translations.js` key `careerDirection`; T-20 |
+| 2 | Darken small text accents to meet WCAG AA contrast | accepted | Decorative terracotta remains, while small text uses a darker text-specific token. | `site.css` token `--terracotta-ink`; T-21 computes contrast on both paper colors |
+| 3 | State the privacy scanner's exact scope and label T-14 as a Chromium check | accepted | Prevents overstating automated privacy coverage or cross-browser verification. | T-12 and T-14 wording in §7.2 |
+| 4 | Add a regression check for career-direction copy in all locales | accepted | Makes the content correction traceable and repeatable. | `test_site.py`, T-20 |
+| 5 | Reject one review suggestion | none | The independent reviewer explicitly reported no rejected recommendations; inventing a rejection would misrepresent the review. This assignment criterion remains incomplete. | Reviewer outcome above |
 
 ---
 
@@ -423,12 +440,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | Pending: no InfinityFree account/subdomain/SSL deployment has been performed. |
+| Final commit | Pending: no CP5 launch commit. Current implementation will be recorded at the CP4 commit. |
+| Release tag | Pending: no release tag until a real launch. |
+| Launch date | Pending: not launched. |
+| Hosting limitations | Free InfinityFree account, subdomain, file upload and SSL activation have not been configured by the owner. |
+| Known limitations | No public deployment, no deployment screenshots, no other-person usability test, and no author translation review. |
 
 ### 9.2 Checks on the deployed site
 
@@ -436,11 +453,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | FAIL | Not run against a hosted site; three locales were exercised locally. |
+| Every navigation path | FAIL | Not run against a hosted site; local anchors were checked. |
+| Every asset (images, fonts, styles) | FAIL | Not run against a hosted site; local files have no remote assets. |
+| Every form | FAIL | Not run against a hosted site; there is intentionally no form. |
+| Mobile layout | FAIL | Not run against a hosted site; local Chromium was checked at 320 CSS px. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -448,7 +465,13 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| T-19 / deployed-site checks | FAIL: no public HTTPS deployment, therefore no deployed locale/navigation/asset/form/mobile checks. |
+| E1-E2 / launch screenshots | ERROR: no deployed desktop/mobile or locale screenshots captured. |
+| A1 / six complete AI exchanges | ERROR: the chat provides no raw transcript export; do not fabricate complete prompt/response pairs. |
+| L13 / one rejected review recommendation | FAIL: the reviewer explicitly rejected none; fabricating a rejection would be inaccurate. |
+| L15 / 400–600-word reflection | ERROR: the required reflection must be the student's own writing. |
+| L11 / classmate user test | ERROR: no classmate test has been performed. |
+| Translation review | Pending author action; no claim of self-review is made. |
 
 ---
 
@@ -461,4 +484,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      section; T-04 failed when I changed my major in one of them. Moving the texts into
      lang/kk.json, ru.json and en.json made ..." -->
 
-<!-- Write your reflection below this line -->
+**Pending student-authored work.** Write 400–600 words in your own words after reviewing the code, translations, actual test output and eventual deployment. Do not submit an AI-written reflection as personal experience.
