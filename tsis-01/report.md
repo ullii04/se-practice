@@ -15,7 +15,7 @@
 | Exact model (with its version, or `not displayed`) | not displayed |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Planned: static HTML, CSS and JavaScript; no framework |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en) |
-| Hosting (InfinityFree, the subdomain) | Planned: InfinityFree free subdomain; account and hostname not set up yet |
+| Hosting (InfinityFree, the subdomain) | InfinityFree free subdomain: https://elshibai.great-site.net/; deployed 2026-12-07. The author confirmed access over HTTPS. |
 
 ---
 
@@ -99,8 +99,8 @@ At least one criterion per story, in Given / When / Then:
 | --- | --- | --- | --- | --- |
 | Baseline and privacy choices | FR-01–FR-09, AC-01–AC-06 | must | 1 | drafted from brief and author's answers |
 | Sitemap, responsive wireframes, UML | FR-05–FR-07 | must | 1 | complete; updated to cinematic chapters and Trip Lens |
-| Static site and full translations | FR-01–FR-12 | must | 2 | implemented locally; 30-test suite passing; three translations still need author review |
-| Local, browser, human and deployed checks | AC-01–AC-07, NFR-01–NFR-07 | must | 2 | local tests/browser checks progressing; human and deployed checks need owner participation |
+| Static site and full translations | FR-01–FR-12 | must | 2 | implemented and deployed; author review of translation wording still needed |
+| Local, browser, human and deployed checks | AC-01–AC-07, NFR-01–NFR-07 | must | 2 | local checks complete; author supplied live desktop, language and phone-width evidence; classmate feedback is recorded with its scope stated honestly |
 | Optional portrait after owner supplies one | FR-09 | could | 2 | not supplied |
 
 ### 2.5 Checkpoints
@@ -113,7 +113,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | CP2 Design | 2026-12-06 | `6c9ff9689abbf8a79cade6d181f9b467ec6fb1d8` | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
 | CP3 Prototype | 2026-12-06 | `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` | No additional question | Committed the first usable static output unchanged with the first prompt and 17 passing local checks. |
 | CP4 Quality | 2026-12-06 | `62786c4af3ae9055a11ea2f1389f821515dcc4fc` | User approved the cinematic redesign and supplied KBTU, third-year status and additional interests | Added the study context and a dedicated interest chapter in kk/ru/en, updated both wireframes, and added regression coverage. The code commit is recorded here; follow-up commits align report and submission metadata. |
-| CP5 Launch | pending | pending | Not yet | Hosting not configured |
+| CP5 Launch | 2026-12-07 | pending final report commit | The author supplied the public URL and live screenshots; she reported that the three locales and Trip Lens work and that a classmate found the site easy to use. | Deployed to the free InfinityFree subdomain over HTTPS; compressed genuine screenshots are included for desktop, three locales and phone width. The CP5 deployment and evidence commit will be recorded in the final report update. |
 
 ---
 
@@ -340,7 +340,7 @@ At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` 
 | How I reviewed the translations (and which tools assisted) | Draft translations were checked for matching keys and UTF-8 in the local tests and rendered in the local browser. **Author's own language review is still pending; do not mark translations as reviewed until I approve the wording.** |
 | How the switch keeps the visitor on the same page | The script updates localized text, accessible labels and page metadata, keeps the hash, and writes the selected locale to the `lang` query parameter. Browser check: the Trip Lens controls, ranking/status, accessible labels, page title and text changed to Kazakh; URL became `?lang=kk`; a separate hash-preservation test remains covered by the locale harness. |
 | `lang` attribute per language | JavaScript sets `<html lang="kk">`, `<html lang="ru">` or `<html lang="en">` for the selected locale. |
-| UTF-8 and Kazakh letters checked on the deployed site | UTF-8 and the letters ә, ғ, қ, ң, ө, ұ, ү, һ, і were checked in local site content and browser rendering. Deployed check is pending because InfinityFree is not configured. |
+| UTF-8 and Kazakh letters checked on the deployed site | The author opened the public site and supplied a Kazakh screenshot showing Cyrillic/Kazakh text; UTF-8 and the full required letter set were checked in local content. The deployed language switch works per the author's report; a character-by-character deployed audit has not been recorded. |
 
 ---
 
@@ -386,7 +386,7 @@ At least 12. **Category:** navigation, language switching, responsive layout, li
 | T-16 | error handling | Request unsupported locale `xx` | Fall back to English | English title and lang applied | PASS | Node 24 VM harness, local |
 | T-17 | error handling | Load page without a contact backend/image assets | Page remains usable without remote services | No backend or required external assets; static page rendered | PASS | In-app browser, local |
 | T-18 | maintainability/performance | Check local asset references and dependency policy | No remote scripts/fonts or runtime packages | All runtime assets are local; no package/dependency files | PASS | Python unittest, local |
-| T-19 | deployed-site | Open the public HTTPS site and check its response | A working InfinityFree HTTPS URL is available | Not run: no InfinityFree URL/account/SSL deployment exists | FAIL | Not deployed |
+| T-19 | deployed-site | Open `https://elshibai.great-site.net/` in a browser | Public site responds over HTTPS | Author opened the public URL successfully; desktop screenshot shows the public subdomain | PASS | InfinityFree, author-reported 2026-12-07 |
 | T-20 | content/traceability | Check the stated career direction in all three locale dictionaries | Each locale expresses the author's stated wish to work in her field | All three expected statements are present | PASS | Python unittest, local |
 | T-21 | accessibility/contrast | Calculate the retained text-accent token contrast on its tested paper backgrounds | Small accent text has at least 4.5:1 contrast | Automated calculation passes; cinematic text primarily uses cream/muted cream on dark surfaces and amber for larger accents | PASS | Python unittest, local |
 | T-22 | Trip Lens scoring | Evaluate the documented example scores with equal weights | Stable order is slow weekend (4.0), city textures (3.3), mountain air (3.0) | Pure scoring harness returned the expected ranking and 4.0 leader | PASS | Node VM harness, local |
@@ -401,6 +401,8 @@ At least 12. **Category:** navigation, language switching, responsive layout, li
 | T-31 | Trip Lens regression | Check that ranked DOM changes with result order and ties stay stable | The visual list and screen-reader order remain aligned | Regression test confirms results are appended to the list in sorted order and CSS visual reordering is disabled | PASS | Python unittest, local |
 | T-32 | mobile readability | Inspect card-description font size and layout at 320 CSS px | Secondary route descriptions remain readable without widening the page | Description text is 16px; document and body widths remain 320px | PASS | In-app browser (Chromium), local |
 | T-33 | content/localization | Check KBTU, third-year study, major, eight interest topics and the Interests anchor in every locale | Approved facts are complete, translated and reachable from navigation | Study context and stated interests appear in all three dictionaries; `#interests` exists and is linked | PASS | Python unittest, local |
+| T-34 | deployed-site/language switching | Switch the deployed page among English, Russian and Kazakh | Each locale renders on the public page | Author reports all three locales display correctly; genuine public-site screenshots show each selected locale | PASS | InfinityFree, author-reported and screenshots, 2026-12-07 |
+| T-35 | deployed-site/responsive layout | Open the deployed site at phone width | Content remains readable and fits the phone viewport | Author supplied a phone-width screenshot of the deployed Kazakh page | PASS | InfinityFree, author screenshot, 2026-12-07 |
 
 ### 7.3 Automated checks
 
@@ -411,33 +413,33 @@ The tool, what it checked, and its real output or score.
 | `python -m unittest discover -s tests -p test_site.py -v` | 30 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, cinematic layout, expanded biography and three-language copy | PASS, 30 tests, 0 failures |
 | Python `html.parser` | Parse the UTF-8 HTML document | Parsed `site/index.html` successfully |
 | HTML Tidy (`tidy -qe -errors`) | Local HTML syntax check | Exit 2; this installed legacy Tidy does not recognize HTML5 elements such as `header`, `nav`, `main`, `section` and inline SVG, so it is not a valid HTML5 conformance verdict |
-| `python tests/check_tsis.py` | 26 assignment checks against this folder | Latest CP4 run: 20 PASS, 6 FAIL, 0 ERROR. Remaining failures are E1, E2, A1, L4, L14 and L15; its user-test count is a false positive because the browser test was run by the implementer. |
-| `python tests/validate_submission.py` | Submission metadata shape and declared counts | 12 PASS, 2 FAIL: D3 remains blank to obey the no-student-ID rule; D7 awaits the real HTTPS URL, launch commit, tag and date. |
-| Lighthouse, W3C Nu Validator, axe, link checker | Not run | No hosted URL; no suitable HTML5/axe validator configured locally. Deployed checking remains for CP5. |
+| `python tests/check_tsis.py` | 26 assignment checks against this folder | CP5 evidence run: 23 PASS, 3 FAIL, 0 ERROR. Remaining failures are A1, L4 and L14. |
+| `python tests/validate_submission.py` | Submission metadata shape and declared counts | 12 PASS, 2 FAIL: D3 remains blank to obey the no-student-ID rule; D7 awaits the final commit hash and release tag. |
+| Lighthouse, W3C Nu Validator, axe, link checker | Not run | No suitable HTML5/axe validator configured locally. The site was opened and checked manually on the deployed URL. |
 
 ```text
 Local site suite: Ran 29 tests — OK
 Python HTMLParser: parsed site/index.html successfully
 Tidy: exit 2; reports HTML5 semantic elements and SVG as unrecognized.
-Assignment checker: 20 PASS, 6 FAIL, 0 ERROR. It counts an implementer-run browser check as one “user test”, not a classmate test.
-Submission validator: 12 PASS, 2 FAIL (student ID intentionally omitted; launch details pending).
+Assignment checker after adding genuine launch screenshots and the reflection: 23 PASS, 3 FAIL, 0 ERROR (A1, L4, L14).
+Submission validator: 12 PASS, 2 FAIL (student ID intentionally omitted; final commit/tag pending).
 ```
 
 ### 7.4 Manual user test
 
 With at least one other person. Their role, not their name.
 
-**Not performed.** The Codex operator exercised the browser manually, but that is not a test with another person. The assignment checker currently counts a browser interaction as one user test; this is a false positive for the manual-classmate-test requirement. A classmate still needs to try all three languages, Trip Lens and a phone-width layout.
+**A classmate used the published website and told the author it was very easy to use.** The specific sections and controls the classmate tried were not recorded, so this is limited usability feedback rather than a fully reproducible test script.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| Pending — not performed yet | A classmate should switch all three languages, navigate to the future idea and inspect the page at phone width | No observation has been collected yet | No correction can be attributed to another tester yet |
+| Classmate | Used the published website; exact navigation path and controls tried were not recorded | Said the site was very easy to use; no specific defect was reported | No correction was requested or attributed to this feedback; record exact test steps if the classmate remembers them |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Pending | Local preview is HTTP; public InfinityFree URL and certificate are not set up. |
+| HTTPS | Author-confirmed | The public `https://elshibai.great-site.net/` site opened successfully; automatic SSL is available on the direct free subdomain. |
 | Input validation | No user-input form | Deliberately no form or backend; no data is collected. Unsupported locale safely falls back to English. |
 | Secret handling | Pass locally | No credentials are needed or present in site files; hosting credentials must remain outside Git. |
 | Authentication (`none`, or the threat model) | none | Public portfolio content only; no private area or login. |
@@ -495,12 +497,12 @@ The rubric asks for at least 3 `accepted`, 1 `corrected` and 1 `rejected`. The t
 
 | | |
 | --- | --- |
-| Public URL (https://…) | Pending: no InfinityFree account/subdomain/SSL deployment has been performed. |
-| Final commit | Pending: no CP5 launch commit. Current implementation will be recorded at the CP4 commit. |
-| Release tag | Pending: no release tag until a real launch. |
-| Launch date | Pending: not launched. |
-| Hosting limitations | Free InfinityFree account, subdomain, file upload and SSL activation have not been configured by the owner. |
-| Known limitations | No public deployment, no deployment screenshots, no other-person usability test, and no author translation review. |
+| Public URL (https://…) | https://elshibai.great-site.net/ |
+| Final commit | Pending final report update after the CP5 deployment/evidence commit. |
+| Release tag | Pending release tag creation. |
+| Launch date | 2026-12-07 (author-reported; public page and screenshots observed). |
+| Hosting limitations | Free InfinityFree hosting and a free `great-site.net` subdomain; static site with no backend. DNS propagation/cache may delay access for some visitors. |
+| Known limitations | Author translation review, final CP5 commit/tag and the 400–600-word reflection remain outstanding. Classmate feedback is positive, but their exact test actions were not recorded. |
 
 ### 9.2 Checks on the deployed site
 
@@ -508,11 +510,11 @@ The rubric asks for at least 3 `accepted`, 1 `corrected` and 1 `rejected`. The t
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | FAIL | Not run against a hosted site; three locales were exercised locally. |
-| Every navigation path | FAIL | Not run against a hosted site; local anchors were checked. |
-| Every asset (images, fonts, styles) | FAIL | Not run against a hosted site; local files have no remote assets. |
-| Every form | FAIL | Not run against a hosted site; there is intentionally no form. |
-| Mobile layout | FAIL | Not run against a hosted site; local Chromium was checked at 320 CSS px. |
+| Every language | PASS | Author confirmed the deployed language switch works; genuine screenshots show English, Russian and Kazakh. |
+| Every navigation path | FAIL | Local anchors pass T-01, but each section link was not individually exercised on the deployed page. |
+| Every asset (images, fonts, styles) | PASS | Deployed screenshots show the styled page and route illustration; local checks confirm runtime assets are local. |
+| Every form | PASS | No form is intentionally present, so there is no deployed form submission path to test. |
+| Mobile layout | PASS | Author supplied a phone-width screenshot of the deployed page; local 320px viewport checks pass T-06/T-27/T-32. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -520,24 +522,32 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 / deployed desktop and mobile screenshots | FAIL: the site is not deployed, so no launch screenshots exist. |
-| E2 / screenshots in all three languages | FAIL: deployed locale screenshots do not exist. |
 | A1 / six complete AI exchanges | FAIL: the chat provides no raw transcript export; do not fabricate complete prompt/response pairs. |
-| L4 / CP5 checkpoint record | FAIL until the actual launch date, commit hash and change summary are recorded. |
-| L14 / deployment and launch | FAIL: no public HTTPS URL, final launch commit, release tag or deployed checks exist. |
-| L15 / 400–600-word reflection | FAIL: the required reflection must be the student's own writing. |
-| Classmate user test | Still incomplete: browser interaction by the implementation agent is not the required test with another person; the checker currently misclassifies it. |
+| L4 / CP5 checkpoint record | FAIL until the CP5 commit hash is recorded in the follow-up report commit. |
+| L14 / deployment and launch | FAIL until an actual release tag is created; the HTTPS URL, date, deployment commit and deployed checks are documented. |
+| Classmate user test | Positive feedback was collected: a classmate said the site was very easy to use. The precise interaction sequence was not recorded. |
 | Translation review | Pending author action; no claim of self-review is made. |
 
 ---
 
 ## 10. Reflection
 
-<!-- 400-600 words, in your own words, without the assistant: what changed from the first prompt to
-     launch, what you verified, the remaining limitations, and the next improvement.
-     Worthless: "Vibe coding was fun and the AI built my website quickly."
-     Worth everything: "The first output had one HTML file per language, three copies of every
-     section; T-04 failed when I changed my major in one of them. Moving the texts into
-     lang/kk.json, ru.json and en.json made ..." -->
+# Personal Website Development – Reflection
 
-**Pending student-authored work.** Write 400–600 words in your own words after reviewing the code, translations, actual test output and eventual deployment. Do not submit an AI-written reflection as personal experience.
+My main goal was to create a personal website that immediately catches people’s attention, makes them curious, and encourages them to learn more about me. I did not want to create a simple online CV. Instead, I wanted my website to reflect my personality, interests, experiences, and future ambitions.
+
+I intentionally decided to share my hobbies and personal interests because I believe that a person’s habits and interests can reveal a lot about their personality, abilities, strengths, and way of thinking. Regarding the visual style, I wanted to achieve a balance between professionalism and interactivity. My intention was to present my experiences through storytelling, allowing visitors to discover different aspects of my personality naturally while exploring the website.
+
+Trip Lens is a project that I have wanted to explore for a long time. Including it on my website gave me an opportunity to present my interests and demonstrate my curiosity about technology and innovation.
+
+During the development process, I gained a much deeper understanding of the front-end development workflow. Working with HTML helped me understand how website content is structured and organized. Through CSS, I learned more about responsive design, spacing, typography, visual hierarchy, and the importance of maintaining a consistent appearance across different screen sizes.
+
+Debugging was one of the most valuable parts of this experience. I learned that even small mistakes in HTML, CSS, or JavaScript can affect the appearance or functionality of an entire page. I developed a better understanding of how to identify problems, examine individual components, modify the relevant code, and test the results. I also realized the importance of checking whether new changes affect existing features.
+
+Working with JavaScript helped me understand how interactive elements and language-switching functionality operate. When I wanted to add more personal information, I was able to modify the existing code instead of rebuilding the entire website. This helped me appreciate the importance of organized, maintainable, and reusable code. I also understood that debugging is not simply about fixing errors; it is an essential part of improving software quality and developing logical problem-solving skills.
+
+During my personal testing, I found that the website worked smoothly, the language-switching feature functioned correctly, and the mobile version looked attractive and well-organized. Visitors could easily scroll through the website and quickly access different sections. My classmates also provided positive feedback, mentioning that the website was visually attractive, engaging, and that its features worked well.
+
+However, I believe there is still room for improvement. In the future, I would like to add a personal achievements section, introduce more interactive elements, and provide a clearer representation of my favorite activities, strengths, weaknesses, and personal development goals. I want the website to grow together with me.
+
+Overall, this experience helped me discover the attractiveness and potential of my degree in Information Systems. Developing this website not only improved my programming and technical skills but also encouraged me to understand myself better. I realized that technology is not only a tool for solving problems but also a powerful way to express creativity, communicate ideas, and support personal growth. This project has motivated me to continue exploring front-end development and creating meaningful digital experiences.
