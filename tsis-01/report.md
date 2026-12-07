@@ -522,7 +522,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| A1 / six complete AI exchanges | FAIL: the chat provides no raw transcript export; do not fabricate complete prompt/response pairs. |
+| A1 / six complete AI exchanges | FAIL: the available prompt/response examples are retrospective reconstructions, not verifiable verbatim historical exchanges; original dates are unknown. |
 | Classmate user test | Positive feedback was collected: a classmate said the site was very easy to use. The precise interaction sequence was not recorded. |
 | Translation review | Pending author action; no claim of self-review is made. |
 
