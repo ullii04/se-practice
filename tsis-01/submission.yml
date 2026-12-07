@@ -14,8 +14,8 @@ assistant:
 
 site:
   url: "https://elshibai.great-site.net/"
-  final_commit: "5f923e0c02044d529d550598952de228c499f771"
-  release_tag:
+  final_commit: "942e5245212bf86df89daf9401f668ea7f102a4e"
+  release_tag: "v1.0.0"
   launch_date: "2026-12-07"
   languages: [kk, ru, en]
   authentication: "none"
@@ -30,11 +30,11 @@ counts:
   exchanges: 0
 
 checker:
-  pass: 24
-  fail: 2
+  pass: 25
+  fail: 1
   error: 0
-  commit: 5f923e0c02044d529d550598952de228c499f771
-  known_fails: [A1, L14]
+  commit: 942e5245212bf86df89daf9401f668ea7f102a4e
+  known_fails: [A1]
 
 review_findings:
   - "T-20: translations.js omitted the author's stated wish to work in Information Systems; added careerDirection in kk, ru and en, with a regression test."
