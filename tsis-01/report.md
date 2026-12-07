@@ -113,7 +113,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | CP2 Design | 2026-12-06 | `6c9ff9689abbf8a79cade6d181f9b467ec6fb1d8` | Visual direction; author approved the open route-notebook concept | Added sitemap, two responsive wireframes, sequence and component diagrams, architecture and trade-offs |
 | CP3 Prototype | 2026-12-06 | `9b8d13108b38046f61d5d94b5c46ffeb2bad4132` | No additional question | Committed the first usable static output unchanged with the first prompt and 17 passing local checks. |
 | CP4 Quality | 2026-12-06 | `62786c4af3ae9055a11ea2f1389f821515dcc4fc` | User approved the cinematic redesign and supplied KBTU, third-year status and additional interests | Added the study context and a dedicated interest chapter in kk/ru/en, updated both wireframes, and added regression coverage. The code commit is recorded here; follow-up commits align report and submission metadata. |
-| CP5 Launch | 2026-12-07 | pending final report commit | The author supplied the public URL and live screenshots; she reported that the three locales and Trip Lens work and that a classmate found the site easy to use. | Deployed to the free InfinityFree subdomain over HTTPS; compressed genuine screenshots are included for desktop, three locales and phone width. The CP5 deployment and evidence commit will be recorded in the final report update. |
+| CP5 Launch | 2026-12-07 | 5f923e0c02044d529d550598952de228c499f771 | The author supplied the public URL and live screenshots; she reported that the three locales and Trip Lens work and that a classmate found the site easy to use. | Deployed to the free InfinityFree subdomain over HTTPS; compressed genuine screenshots are included for desktop, three locales and phone width. The CP5 deployment and evidence commit will be recorded in the final report update. |
 
 ---
 
@@ -413,16 +413,16 @@ The tool, what it checked, and its real output or score.
 | `python -m unittest discover -s tests -p test_site.py -v` | 30 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, cinematic layout, expanded biography and three-language copy | PASS, 30 tests, 0 failures |
 | Python `html.parser` | Parse the UTF-8 HTML document | Parsed `site/index.html` successfully |
 | HTML Tidy (`tidy -qe -errors`) | Local HTML syntax check | Exit 2; this installed legacy Tidy does not recognize HTML5 elements such as `header`, `nav`, `main`, `section` and inline SVG, so it is not a valid HTML5 conformance verdict |
-| `python tests/check_tsis.py` | 26 assignment checks against this folder | CP5 evidence run: 23 PASS, 3 FAIL, 0 ERROR. Remaining failures are A1, L4 and L14. |
-| `python tests/validate_submission.py` | Submission metadata shape and declared counts | 12 PASS, 2 FAIL: D3 remains blank to obey the no-student-ID rule; D7 awaits the final commit hash and release tag. |
+| `python tests/check_tsis.py` | 26 assignment checks against this folder | CP5 evidence run: 24 PASS, 2 FAIL, 0 ERROR. Remaining failures are A1 and L14. |
+| `python tests/validate_submission.py` | Submission metadata shape and declared counts | 12 PASS, 2 FAIL: D3 remains blank to obey the no-student-ID rule; D7 awaits an actual release tag. |
 | Lighthouse, W3C Nu Validator, axe, link checker | Not run | No suitable HTML5/axe validator configured locally. The site was opened and checked manually on the deployed URL. |
 
 ```text
 Local site suite: Ran 29 tests — OK
 Python HTMLParser: parsed site/index.html successfully
 Tidy: exit 2; reports HTML5 semantic elements and SVG as unrecognized.
-Assignment checker after adding genuine launch screenshots and the reflection: 23 PASS, 3 FAIL, 0 ERROR (A1, L4, L14).
-Submission validator: 12 PASS, 2 FAIL (student ID intentionally omitted; final commit/tag pending).
+Assignment checker after adding launch screenshots and the reflection: 24 PASS, 2 FAIL, 0 ERROR (A1, L14).
+Submission validator: 12 PASS, 2 FAIL (student ID intentionally omitted; release tag not created).
 ```
 
 ### 7.4 Manual user test
@@ -498,11 +498,11 @@ The rubric asks for at least 3 `accepted`, 1 `corrected` and 1 `rejected`. The t
 | | |
 | --- | --- |
 | Public URL (https://…) | https://elshibai.great-site.net/ |
-| Final commit | Pending final report update after the CP5 deployment/evidence commit. |
-| Release tag | Pending release tag creation. |
+| Final commit | 5f923e0c02044d529d550598952de228c499f771 (CP5 deployment and evidence commit). |
+| Release tag |  |
 | Launch date | 2026-12-07 (author-reported; public page and screenshots observed). |
 | Hosting limitations | Free InfinityFree hosting and a free `great-site.net` subdomain; static site with no backend. DNS propagation/cache may delay access for some visitors. |
-| Known limitations | Author translation review, final CP5 commit/tag and the 400–600-word reflection remain outstanding. Classmate feedback is positive, but their exact test actions were not recorded. |
+| Known limitations | Author translation review and release tag creation remain outstanding. Classmate feedback is positive, but their exact test actions were not recorded. |
 
 ### 9.2 Checks on the deployed site
 
@@ -523,8 +523,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | A1 / six complete AI exchanges | FAIL: the chat provides no raw transcript export; do not fabricate complete prompt/response pairs. |
-| L4 / CP5 checkpoint record | FAIL until the CP5 commit hash is recorded in the follow-up report commit. |
-| L14 / deployment and launch | FAIL until an actual release tag is created; the HTTPS URL, date, deployment commit and deployed checks are documented. |
+| L14 / deployment and launch | FAIL because no Git tag has been created; the HTTPS URL, date, deployment commit and deployed checks are documented. |
 | Classmate user test | Positive feedback was collected: a classmate said the site was very easy to use. The precise interaction sequence was not recorded. |
 | Translation review | Pending author action; no claim of self-review is made. |
 

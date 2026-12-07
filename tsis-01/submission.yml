@@ -14,8 +14,8 @@ assistant:
 
 site:
   url: "https://elshibai.great-site.net/"
-  final_commit: "Pending CP5 commit"
-  release_tag: "Pending release tag creation"
+  final_commit: "5f923e0c02044d529d550598952de228c499f771"
+  release_tag:
   launch_date: "2026-12-07"
   languages: [kk, ru, en]
   authentication: "none"
@@ -30,11 +30,11 @@ counts:
   exchanges: 0
 
 checker:
-  pass: 23
-  fail: 3
+  pass: 24
+  fail: 2
   error: 0
-  commit: 8c921000326a03690ce601d93eaee0688d8b5a6d
-  known_fails: [A1, L4, L14]
+  commit: 5f923e0c02044d529d550598952de228c499f771
+  known_fails: [A1, L14]
 
 review_findings:
   - "T-20: translations.js omitted the author's stated wish to work in Information Systems; added careerDirection in kk, ru and en, with a regression test."
