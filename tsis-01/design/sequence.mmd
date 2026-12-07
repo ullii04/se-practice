@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as index.html
+    participant App as assets/js/site.js
+    participant Trip as assets/js/trip-lens.js
+    participant Copy as assets/data/translations.js
+    Visitor->>Page: Open page or select language
+    Page->>App: Initialize selected locale and current section
+    App->>Copy: Read locale dictionary (kk, ru or en)
+    Copy-->>App: Return translated copy and metadata
+    App->>Page: Render labels, content, lang, title and description
+    App->>Trip: Refresh the result text in the selected locale
+    Trip->>Page: Render score order, visible status and polite announcement
+    Visitor->>Page: Select another locale
+    Page->>App: Request locale change
+    App->>Copy: Read selected locale dictionary
+    Copy-->>App: Return localized content
+    App->>Page: Update content and metadata, preserve current section
+    App->>Trip: Refresh labels and status without changing slider values
+    Visitor->>Page: Adjust a Trip Lens weight
+    Page->>Trip: Read the three weights and illustrative option scores
+    Trip->>Trip: Normalize weighted mean; detect zero total and ties
+    Trip->>Page: Update ranked cards; debounce polite live announcement
