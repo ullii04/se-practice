@@ -17,7 +17,7 @@ reviewing the facts, translations, code, test evidence and every submitted claim
 - **Permission for details/photos about other people:** No other people or their photos/details are included.
 - **Translations reviewed by the author:** Pending; do not declare yes yet.
 - **Agentic findings verified before acting:** Findings were inspected and code changes were checked locally; the student should review and understand them before signing.
-- **Prompts, responses and test results are verbatim/complete:** No. The full chat transcript was not available for export; `ai-evidence.md` documents this limitation instead of fabricating exchanges. Test results transcribed in `report.md` were observed locally.
+- **Prompts and responses in the six selected exchanges:** The original Codex conversation history was recovered. `ai-evidence.md` preserves the selected Chinese prompts and replies, with clearly labeled English translations; it is an excerpt, not the full conversation. The student evaluations are the student's own text. Test results in `report.md` are recorded observations, not a full terminal transcript.
 - **No credentials in `tsis-01/`:** Checked; the static site has no account credentials.
 
 **Anything I accepted from AI without fully understanding it:** The student must complete this answer after reviewing the source before defence. In particular, be ready to explain Trip Lens's three factors, weighted-average formula, tie handling and zero-weight state.

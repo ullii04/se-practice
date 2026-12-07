@@ -30,7 +30,7 @@
 | Scope | One responsive, single-page portfolio in Kazakh, Russian and English; semantic static site; safe public GitHub link; deployment target is a free InfinityFree subdomain over HTTPS |
 | Constraints | Free services only; no credentials in Git; only facts I approved; no student ID, address, phone, grades or documents; ask permission for anyone else's information or image; preserve location on language switch |
 | Risks | Public oversharing; inaccurate translation; invented claims about work; slow SSL activation; language overflow on phones; public repository makes report and submission metadata visible |
-| Exclusions | Login, contact backend, analytics, paid domain or host, fabricated claims, unapproved portrait, third-party template, and describing the not-yet-built travel website as completed |
+| Exclusions | Login, contact backend, analytics, paid domain or host, fabricated claims, third-party template, and describing the not-yet-built travel website as completed |
 
 ### 2.2 Requirements
 
@@ -46,7 +46,7 @@ At least 8 functional requirements:
 | FR-06 | Provide a language switch on the page that retains the visitor's current section. |
 | FR-07 | Update visible text, document language, page title and description for the selected locale. |
 | FR-08 | Show a privacy note and a link to my public GitHub profile as the approved contact route. |
-| FR-09 | Show a custom, original cinematic route-atlas illustration that does not depend on a supplied portrait. |
+| FR-09 | Use an author-supplied portrait in the opening section and retain the route-atlas visual language in supporting artwork. |
 | FR-10 | Explain the author's interest in databases/data analysis, machine-learning models she studied, learning-by-doing, and her poster/social-media design process without claiming unprovided mastery or tools. |
 | FR-11 | Provide the Trip Lens prototype: adjust three preference weights and see a deterministic ranking of fictional route styles, with explicit neutral and tie states. |
 | FR-12 | Present the author's approved university, study year and interests in technology, languages, movement and community in all three locales. |
@@ -98,10 +98,10 @@ At least one criterion per story, in Given / When / Then:
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
 | Baseline and privacy choices | FR-01–FR-09, AC-01–AC-06 | must | 1 | drafted from brief and author's answers |
-| Sitemap, responsive wireframes, UML | FR-05–FR-07 | must | 1 | complete; updated to cinematic chapters and Trip Lens |
+| Sitemap, responsive wireframes, UML | FR-05–FR-07 | must | 1 | complete; revised to the personal route-journal design and Trip Lens |
 | Static site and full translations | FR-01–FR-12 | must | 2 | implemented and deployed; author review of translation wording still needed |
 | Local, browser, human and deployed checks | AC-01–AC-07, NFR-01–NFR-07 | must | 2 | local checks complete; author supplied live desktop, language and phone-width evidence; classmate feedback is recorded with its scope stated honestly |
-| Optional portrait after owner supplies one | FR-09 | could | 2 | not supplied |
+| Portrait-led hero and final light palette | FR-09, NFR-01 | should | 2 | Added the owner-approved photo and changed the dark palette to light cream and copper after her feedback |
 
 ### 2.5 Checkpoints
 
@@ -136,7 +136,7 @@ Every page section, photograph, icon, certificate or external item. **kk / ru / 
 | Future travel-site idea (not completed) | yes | yes | yes | Author's answer in this conversation; Elshibai Ulzhalgas | Author supplied; explicitly labelled future idea |
 | Route-journal CSS illustration and visual system | n/a | n/a | n/a | Created for this assignment; no third-party assets | Original CSS artwork; no external asset licence |
 | GitHub contact link | yes | yes | yes | Author-selected public profile `github.com/ullii04` | Author explicitly approved this contact method |
-| Portrait | n/a | n/a | n/a | Not supplied | Not used |
+| Portrait | n/a | n/a | n/a | Photograph supplied by Elshibai Ulzhalgas in this conversation | Owner-provided photo; approved by the owner for publication on her personal website |
 
 ### 3.2 Personal details
 
@@ -178,9 +178,9 @@ A link to the author's public GitHub profile (`https://github.com/ullii04`), sel
 ### 4.1 Sitemap and wireframes
 
 ```text
-One-page cinematic route atlas
+One-page personal route journal
 ├── #top (brand link and language switch: kk / ru / en)
-├── #about (dramatic name, field statement, original abstract route art)
+├── #about (portrait, introduction, and original route-inspired visual details)
 ├── #learning (Information Systems motivation, career goal, database/data analysis interest)
 ├── #learning-story (learning by doing; understanding frontend/backend cooperation)
 ├── #creative (poster and social-media graphics process)
@@ -206,7 +206,7 @@ One-page cinematic route atlas
 
 | | |
 | --- | --- |
-| Page or component structure | One semantic HTML page; sticky locale navigation; dramatic hero and CSS route illustration; Field note, Learning story, Creative process, Interests, Trip Lens, future idea and Contact sections; footer privacy note. CSS owns the visual system; `site.js` owns locale switching/metadata; `trip-lens.js` scores the fictional styles; `translations.js` owns all three language dictionaries. |
+| Page or component structure | One semantic HTML page; sticky locale navigation; portrait-led hero with route-inspired visual details; Field note, Learning story, Creative process, Interests, Trip Lens, future idea and Contact sections; footer privacy note. CSS owns the visual system; `site.js` owns locale switching/metadata; `trip-lens.js` scores the fictional styles; `translations.js` owns all three language dictionaries. |
 | Navigation | Same-page anchors; semantic navigation landmark; language switch stays in the header. |
 | Language switching | JavaScript reads one of three separated dictionaries, updates marked text and document metadata, and restores the currently selected section after switching. |
 | Storage | No database, account, cookies or persistent personal data. The page is static; current language/section may be represented in the URL only. |
@@ -218,9 +218,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | Original “night route atlas”: cocoa-black canvas, amber highlights, editorial typography, topographic CSS illustration and dramatic left-aligned name | Keep the light notebook or copy the classmate's centered portrait composition | Stronger cinematic first impression while remaining visually distinct; no personal photo was supplied, so abstract artwork carries the hero |
+| 1 | The first direction used a cocoa canvas, copper highlights, editorial typography and route-inspired artwork; after the author said it felt too dark, the final palette changed to light cream with copper accents | Keep the dark cinematic palette or use a conventional résumé layout | The story-led identity remains while the lighter page better matches the author’s preference; the author’s portrait now anchors the opening |
 | 2 | One page with locale strings in one data module | Three copied language pages | Shared structure is easier to maintain and language switching retains the section; the client-side page needs careful locale rendering |
-| 3 | System fonts and hand-authored CSS/SVG illustration | Remote font/icon service and portrait | No external request, attribution, tracking or photo dependency; the author can supply a portrait later if she still wants it public |
+| 3 | System fonts, hand-authored CSS/SVG details, and the author-supplied portrait stored locally | Remote font/icon service or stock photography | No external font/image requests or tracking; the portrait is used with the owner’s explicit approval |
 | 4 | Trip Lens uses transparent weighted averages over fictional values | Claim a trained ML recommender or add a dependency | Easy to explain and test; it demonstrates preference matching without pretending to be machine learning or real travel advice |
 
 ### 4.5 Reused components
@@ -291,7 +291,7 @@ DEADLINE
 Friday 11 December 2026, 23:59 (Almaty).
 ```
 
-The generated first usable version is dependency-free semantic HTML/CSS/JavaScript. The detailed approved design and the author's later content answers were also in context: her name, Information Systems major, professional aspiration, web-graphics interest, future travel-site idea, light-brown/open visual preference and public GitHub contact. The two attached handout files supplied the full requirements. No portrait was supplied.
+The generated first usable version is dependency-free semantic HTML/CSS/JavaScript. The detailed approved design and the author's later content answers were also in context: her name, Information Systems major, professional aspiration, web-graphics interest, future travel-site idea, light-brown/open visual preference and public GitHub contact. The two attached handout files supplied the full requirements. The author later supplied and approved her portrait for the public site.
 
 ### 5.2 Clean-up of the generated code
 
@@ -388,7 +388,7 @@ At least 12. **Category:** navigation, language switching, responsive layout, li
 | T-18 | maintainability/performance | Check local asset references and dependency policy | No remote scripts/fonts or runtime packages | All runtime assets are local; no package/dependency files | PASS | Python unittest, local |
 | T-19 | deployed-site | Open `https://elshibai.great-site.net/` in a browser | Public site responds over HTTPS | Author opened the public URL successfully; desktop screenshot shows the public subdomain | PASS | InfinityFree, author-reported 2026-12-07 |
 | T-20 | content/traceability | Check the stated career direction in all three locale dictionaries | Each locale expresses the author's stated wish to work in her field | All three expected statements are present | PASS | Python unittest, local |
-| T-21 | accessibility/contrast | Calculate the retained text-accent token contrast on its tested paper backgrounds | Small accent text has at least 4.5:1 contrast | Automated calculation passes; cinematic text primarily uses cream/muted cream on dark surfaces and amber for larger accents | PASS | Python unittest, local |
+| T-21 | accessibility/contrast | Calculate the retained text-accent token contrast on its tested paper backgrounds | Small accent text has at least 4.5:1 contrast | Automated calculation passes; the final light palette uses dark text and copper accents on cream surfaces | PASS | Python unittest, local |
 | T-22 | Trip Lens scoring | Evaluate the documented example scores with equal weights | Stable order is slow weekend (4.0), city textures (3.3), mountain air (3.0) | Pure scoring harness returned the expected ranking and 4.0 leader | PASS | Node VM harness, local |
 | T-23 | Trip Lens error handling | Set all three weights to zero | No division by zero or false rank; a neutral prompt appears | Browser showed the localized Kazakh neutral prompt and all three options as unranked | PASS | In-app browser (Chromium), local |
 | T-24 | Trip Lens scoring | Give two options the same weighted score | Equal results share a rank | Harness returned rank 1 for both tied options | PASS | Node VM harness, local |
@@ -397,7 +397,7 @@ At least 12. **Category:** navigation, language switching, responsive layout, li
 | T-27 | responsive layout | Measure document and body width at exactly 320 CSS px | No page-level horizontal scrolling | `innerWidth=320`, `documentElement.scrollWidth=320`, `body.scrollWidth=320` | PASS | In-app browser (Chromium), local |
 | T-28 | Trip Lens presentation/accessibility | Inspect DOM order after default ranking | Screen-reader reading order matches visible ranking | The list DOM is reordered to Slow weekend (rank 1), City textures (2), Mountain air (3) | PASS | In-app browser (Chromium), local |
 | T-29 | Trip Lens interaction | Set budget=0, time=1, discovery=1 | A three-way 3.5/5 tie receives shared rank 1 and a localized summary explains the tie | All options displayed `Match 1`, `3.5 / 5`; status named City textures, Mountain air and Slow weekend | PASS | In-app browser (Chromium), local |
-| T-30 | accessibility/contrast | Calculate cream, muted cream and amber text contrast on the night canvas | Each text color is at least 4.5:1 | Contrast ratios: cream 15.35:1, muted cream 9.20:1, amber 8.54:1 | PASS | Python unittest, local |
+| T-30 | accessibility/contrast | Calculate body, muted and copper text contrast on the final cream canvas | Small text colors reach at least 4.5:1 | Ratios on `#fbf8f2`: body `#302b26` 13.21:1, muted `#62594f` 6.47:1, copper `#a95b2a` 4.70:1, text accent `#754a36` 7.10:1 | PASS | Python calculation, local |
 | T-31 | Trip Lens regression | Check that ranked DOM changes with result order and ties stay stable | The visual list and screen-reader order remain aligned | Regression test confirms results are appended to the list in sorted order and CSS visual reordering is disabled | PASS | Python unittest, local |
 | T-32 | mobile readability | Inspect card-description font size and layout at 320 CSS px | Secondary route descriptions remain readable without widening the page | Description text is 16px; document and body widths remain 320px | PASS | In-app browser (Chromium), local |
 | T-33 | content/localization | Check KBTU, third-year study, major, eight interest topics and the Interests anchor in every locale | Approved facts are complete, translated and reachable from navigation | Study context and stated interests appear in all three dictionaries; `#interests` exists and is linked | PASS | Python unittest, local |
@@ -410,18 +410,18 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| `python -m unittest discover -s tests -p test_site.py -v` | 30 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, cinematic layout, expanded biography and three-language copy | PASS, 30 tests, 0 failures |
+| `python -m unittest discover -s tests -p test_site.py -v` | 30 local site/locale/privacy/behavior assertions, including score math, zero weight, ties, matching accessible card order, responsive portrait layout, expanded biography and three-language copy | PASS, 30 tests, 0 failures |
 | Python `html.parser` | Parse the UTF-8 HTML document | Parsed `site/index.html` successfully |
 | HTML Tidy (`tidy -qe -errors`) | Local HTML syntax check | Exit 2; this installed legacy Tidy does not recognize HTML5 elements such as `header`, `nav`, `main`, `section` and inline SVG, so it is not a valid HTML5 conformance verdict |
-| `python tests/check_tsis.py` | 26 assignment checks against this folder | CP5 evidence run: 25 PASS, 1 FAIL, 0 ERROR. Remaining failure is A1. |
+| `python tests/check_tsis.py` | 26 assignment checks against this folder | Latest local run: 26 PASS, 0 FAIL, 0 ERROR, including six phase-labeled A1 exchanges. |
 | `python tests/validate_submission.py` | Submission metadata shape and declared counts | 13 PASS, 1 FAIL: D3 remains blank to obey the no-student-ID rule. |
 | Lighthouse, W3C Nu Validator, axe, link checker | Not run | No suitable HTML5/axe validator configured locally. The site was opened and checked manually on the deployed URL. |
 
 ```text
-Local site suite: Ran 29 tests — OK
+Local site suite: 30 tests passed — 0 failures
 Python HTMLParser: parsed site/index.html successfully
 Tidy: exit 2; reports HTML5 semantic elements and SVG as unrecognized.
-Assignment checker after adding launch screenshots and the reflection: 25 PASS, 1 FAIL, 0 ERROR (A1).
+Assignment checker after recovering six selected original exchanges from Codex history: 26 PASS, 0 FAIL, 0 ERROR.
 Submission validator: 13 PASS, 1 FAIL (student ID intentionally omitted under the course privacy rule).
 ```
 
@@ -458,7 +458,7 @@ What the assistant received, instead of a vague prompt.
 | --- | --- |
 | Requirements | Supplied TSIS #01 handout and README; documented FR/NFR/stories and acceptance criteria in §2. |
 | Repository map | Public `ullii04/se-practice`; work is confined to the top-level `tsis-01/` folder, with static site files in `site/`. |
-| Constraints | Three locales, original cinematic direction in cocoa/amber/cream, only facts the author approved, full travel site not yet made, new prototype disclosed as fictional weighted math rather than ML, no ID/address/phone/grades/documents, no unapproved third-party content, no paid tokens, no credentials. |
+| Constraints | Three locales, final light cream/copper palette retaining the original route-journal story, only facts the author approved, full travel site not yet made, new prototype disclosed as fictional weighted math rather than ML, no ID/address/phone/grades/documents, no unapproved third-party content, no paid tokens, no credentials. |
 | Relevant files | `site/index.html`, `site/assets/css/site.css`, `site/assets/data/translations.js`, `site/assets/js/site.js`, `site/assets/js/trip-lens.js`, `tests/test_site.py`, `tests/trip_lens_harness.cjs`, `report.md`, and design sources. |
 
 ### 8.2 The agentic review
@@ -472,7 +472,7 @@ file locations, items you could not assess, and concrete evidence-based recommen
 you ran the tests; do not claim unverified behavior.
 ```
 
-The final review of the cinematic version identified one important issue: CSS visual sorting made screen-reader card order differ from the visible ranks. I changed the implementation to reorder the actual list DOM, retain original order for ties, and let assistive technology encounter the same ranking. The reviewer also recommended increasing Trip Lens option descriptions and limiting the learning story to frontend/backend cooperation. I increased the option descriptions to 16px. I corrected the learning copy to remove any claim that issues happened specifically between frontend and backend. The reviewer's broader recommendation to remove mention of handling related problems was rejected: the author's answer explicitly says she learned how to handle related problems while learning website work. The final reviewer did not run tests or independently inspect a browser. Translation accuracy, classmate usability and deployment remain human checks.
+The final review of the previous dark revision identified one important issue: CSS visual sorting made screen-reader card order differ from the visible ranks. I changed the implementation to reorder the actual list DOM, retain original order for ties, and let assistive technology encounter the same ranking. The reviewer also recommended increasing Trip Lens option descriptions and limiting the learning story to frontend/backend cooperation. I increased the option descriptions to 16px. I corrected the learning copy to remove any claim that issues happened specifically between frontend and backend. The reviewer's broader recommendation to remove mention of handling related problems was rejected: the author's answer explicitly says she learned how to handle related problems while learning website work. The final reviewer did not run tests or independently inspect a browser. Translation accuracy and classmate usability remain human review items.
 
 ### 8.3 Suggestions and decisions
 
@@ -498,8 +498,8 @@ The rubric asks for at least 3 `accepted`, 1 `corrected` and 1 `rejected`. The t
 | | |
 | --- | --- |
 | Public URL (https://…) | https://elshibai.great-site.net/ |
-| Final commit | 942e5245212bf86df89daf9401f668ea7f102a4e (tagged v1.0.0; includes CP5 deployment/evidence and final report state). |
-| Release tag | v1.0.0 (published 2026-12-07; points to the final tsis-01 branch snapshot). |
+| Final commit | `4282ff8f89f231d5c6f95c09816f0b76b40d2707` on the `tsis-01` branch; contains the light palette, responsive portrait and expanded profile. |
+| Release tag | The existing `v1.0.0` tag points to the earlier launch snapshot, before the final light-theme and portrait updates. |
 | Launch date | 2026-12-07 (author-reported; public page and screenshots observed). |
 | Hosting limitations | Free InfinityFree hosting and a free `great-site.net` subdomain; static site with no backend. DNS propagation/cache may delay access for some visitors. |
 | Known limitations | Author translation review remains outstanding. Classmate feedback is positive, but their exact test actions were not recorded. |
@@ -512,19 +512,19 @@ The rubric asks for at least 3 `accepted`, 1 `corrected` and 1 `rejected`. The t
 | --- | --- | --- |
 | Every language | PASS | Author confirmed the deployed language switch works; genuine screenshots show English, Russian and Kazakh. |
 | Every navigation path | FAIL | Local anchors pass T-01, but each section link was not individually exercised on the deployed page. |
-| Every asset (images, fonts, styles) | PASS | Deployed screenshots show the styled page and route illustration; local checks confirm runtime assets are local. |
+| Every asset (images, fonts, styles) | PASS | After updating the host, a cache-busted public page loaded the author's portrait and the light stylesheet; runtime assets are local. |
 | Every form | PASS | No form is intentionally present, so there is no deployed form submission path to test. |
-| Mobile layout | PASS | Author supplied a phone-width screenshot of the deployed page; local 320px viewport checks pass T-06/T-27/T-32. |
+| Mobile layout | PASS | The phone-width preview shows the full portrait with the face visible; the refreshed public desktop page also shows the face. Local 320px viewport checks pass T-06/T-27/T-32. |
 
-### 9.3 Checks I am keeping as FAIL or ERROR
+### 9.3 Remaining manual review items
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+The structural assignment checker is clean (26/26). The submission validator reports D3 because the course forbids publishing the student ID; that field stays blank. These are limitations to disclose, not reasons to publish the ID:
 
-| Check | Why it stays |
+| Check | Remaining note |
 | --- | --- |
-| A1 / six complete AI exchanges | FAIL: the available prompt/response examples are retrospective reconstructions, not verifiable verbatim historical exchanges; original dates are unknown. |
-| Classmate user test | Positive feedback was collected: a classmate said the site was very easy to use. The precise interaction sequence was not recorded. |
-| Translation review | Pending author action; no claim of self-review is made. |
+| Translation review | The author should read the Kazakh, Russian and English copy before signing the report; automated checks establish coverage, not translation quality. |
+| Classmate user test | A classmate said the site was very easy to use; the exact sections and controls tried were not recorded. |
+| Deployed nav exercise | Every anchor is present and locally verified; individually exercising each section link on the public site is still recommended. |
 
 ---
 

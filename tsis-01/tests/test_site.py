@@ -173,7 +173,7 @@ class PortfolioTests(unittest.TestCase):
         self.assertTrue(targets.issubset(self.markup.ids | {"main-content", "top"}))
 
     def test_private_identifiers_and_unapproved_project_claims_are_absent_from_site(self):
-        all_site_text = "\n".join(p.read_text(encoding="utf-8") for p in SITE.rglob("*") if p.is_file())
+        all_site_text = "\n".join(p.read_text(encoding="utf-8") for p in SITE.rglob("*") if p.is_file() and p.suffix.lower() in {".html", ".css", ".js", ".md", ".txt", ".json"})
         self.assertNotRegex(all_site_text, r"\b\d{2}[A-Za-z]\d{6}\b")
         self.assertNotRegex(all_site_text, r"\b\d{3}[- .]?\d{3}[- .]?\d{4}\b")
         copy = " ".join(str(v) for lang in self.copy.values() for v in lang.values()).lower()
@@ -191,7 +191,7 @@ class PortfolioTests(unittest.TestCase):
     def test_local_assets_are_used_and_no_remote_runtime_dependencies(self):
         self.assertIn('src="assets/data/translations.js"', self.html)
         self.assertIn('src="assets/js/site.js"', self.html)
-        self.assertIn('href="assets/css/site.css"', self.html)
+        self.assertRegex(self.html, r'href="assets/css/site\.css(?:\?[^\"]*)?"')
         self.assertNotRegex(self.html, r'<script[^>]+src=["\']https?://')
         self.assertNotRegex(self.css, r"@import\s+url\(['\"]?https?://")
 
