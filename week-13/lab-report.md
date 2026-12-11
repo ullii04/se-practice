@@ -232,6 +232,8 @@ The description as it stands on GitHub, pasted:
 | Include the unit in the final recovery instruction. | Changed the message and C3 assertion to “Choose 120 minutes or less.” |
 | Run the booking checks inside C7 to avoid depending on other tests. | C7 now checks C1–C6 against a fresh copy and compares the bookings with the original. |
 
+The reviewer later posted a [supplemental technical approval](https://github.com/ullii04/se-practice/pull/22#pullrequestreview-6305278487), reporting 42/42 at `e8937407`. The review explicitly leaves the human merge gate pending.
+
 Both changes are in commit `e893740`. The feature suite passed 42/42 and C7 passed on its own. See `evidence/peer-retest.txt`.
 
 
