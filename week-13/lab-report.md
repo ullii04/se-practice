@@ -19,7 +19,7 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 | Stack (language, framework, test runner) | TypeScript, React, Vitest |
 | Test command | npx vitest run |
 | My GitHub username | ullii04 |
-| My reviewer's GitHub username (reviews my PR) | |
+| My reviewer's GitHub username (reviews my PR) | Assylbek-Uzakbayev |
 | The classmate whose PR I review (GitHub username) | Assylbek-Uzakbayev |
 | AI chat for Parts 7–8 (tool) | Codex |
 | Its exact model (with its version, or `not displayed`) | not displayed |
@@ -71,7 +71,7 @@ RUN  v3.2.4 /Users/elshibaiulzhalgas/Documents/Codex/2026-11-19/checked-with-the
 | GitHub number | #20 | #21 |
 | Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
 | Current behaviour | Bookings cannot be longer than 120 minutes. | No test pins the wording. |
-| Expected behaviour | 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less. | C3 pins reason and wording. |
+| Expected behaviour | 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less. | C3 pins reason and wording. |
 | Acceptance criteria | AC2: keep limit; AC6: actionable feedback | Assert C3 wording and C2 available |
 | Owner (assignee) | ullii04 | ullii04 |
 | Labels | bug | enhancement |
@@ -114,7 +114,7 @@ One row per commit on the branch. The message is the one you wrote, copied.
 | | Message for 11:30, 121 min |
 | --- | --- |
 | Before (baseline) | Bookings cannot be longer than 120 minutes. |
-| After (branch) | 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less. |
+| After (branch) | 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less. |
 
 ---
 
@@ -129,7 +129,7 @@ One row per commit on the branch. The message is the one you wrote, copied.
 | --- | --- | --- | --- | --- | --- |
 | C1 | 11:30, 0 min | invalid_time | invalid_time | invalid_time | PASS |
 | C2 | 11:30, 120 min | available | available | available | PASS |
-| C3 | 11:30, 121 min | too_long | too_long · Bookings cannot be longer than 120 minutes. | too_long · 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less. | PASS |
+| C3 | 11:30, 121 min | too_long | too_long · Bookings cannot be longer than 120 minutes. | too_long · 121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less. | PASS |
 | C4 | 10:30, 60 min | overlap | overlap | overlap | PASS |
 | C5 | 11:30, 60 min, blocked | room_blocked | room_blocked | room_blocked | PASS |
 | C6 | 13:00, 60 min | available | available | available | PASS |
@@ -147,7 +147,7 @@ The test command and its **real** output on the branch:
 RUN  v3.2.4 /Users/elshibaiulzhalgas/Documents/Codex/2026-11-19/checked-with-the-instructor-yes-33/work/week13-build/week-13/app
 
 stdout | src/duration-feedback.test.ts > Week 13 fixed scenarios > C3: too_long
-121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.
+121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.
 
  ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C1: invalid_time 1ms
  ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C2: available 0ms
@@ -225,6 +225,16 @@ The description as it stands on GitHub, pasted:
 
 ### 7.1 The review I received
 
+[Assylbek-Uzakbayev's disclosed AI-assisted GitHub review](https://github.com/ullii04/se-practice/pull/22#pullrequestreview-6305148772) is a COMMENT. Formal approval is pending.
+
+| Reviewer suggestion | Response and resulting change |
+| --- | --- |
+| Include the unit in the final recovery instruction. | Changed the message and C3 assertion to “Choose 120 minutes or less.” |
+| Run the booking checks inside C7 to avoid depending on other tests. | C7 now checks C1–C6 against a fresh copy and compares the bookings with the original. |
+
+Both changes are in commit `e893740`. The feature suite passed 42/42 and C7 passed on its own. See `evidence/peer-retest.txt`.
+
+
 | | |
 | --- | --- |
 | Reviewer (GitHub username) | |
@@ -280,7 +290,7 @@ The answer, unedited:
 **Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.
 **Classification:** `confirmed`, `unverified` or `unsupported`, after your own check.
 
-| Reviewer | Incoming review pending. |
+| Reviewer | Assylbek-Uzakbayev commented; formal approval pending. |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 | | | | | | |
@@ -327,7 +337,7 @@ The answer, unedited:
 | Issue is clear and linked to the PR | yes | PR #22 links issues #20 and #21. |
 | Diff is focused; no secrets or unrelated changes | yes | Only booking feedback and its tests changed. See evidence/fix.diff. |
 | Required tests pass and evidence is visible | yes | 42/42 in evidence/after-tests.txt. |
-| Reviewer questions are answered | no | No incoming peer review recorded. |
+| Reviewer questions are answered | no | Both comments were addressed in e893740; follow-up approval is pending. |
 | Human reviewer approves before merge | no | No classmate approval recorded. |
 
 **Decision:** NO MERGE
