@@ -15,7 +15,7 @@ function evaluateBooking({ start, end, now, blocked, bookings }: BookingRequest)
   }
   if (start >= end) return { code: 'invalid_time', message: 'Start time must be before end time.' };
   if (!Number.isFinite(now) || start <= now) return { code: 'past_time', message: 'Start time must be after the current time.' };
-  if (end - start > 120) return { code: 'too_long', message: `${end - start} minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.` };
+  if (end - start > 120) return { code: 'too_long', message: `${end - start} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.` };
   if (blocked) return { code: 'room_blocked', message: 'This room is currently blocked and cannot be booked.' };
   if (bookings.some((booking) => start < booking.end && end > booking.start)) {
     return { code: 'overlap', message: 'The selected time overlaps an existing booking.' };
