@@ -99,15 +99,15 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| 956c284 | fix: explain the entered duration, limit and remedy (#20) | #20 |
+| 80e677b | test: pin 121-minute feedback and seven decisions (#21) | #21 |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| | | |
-| | | |
+| app/src/booking.ts | Changes the text on the existing duration branch. | #20 |
+| app/src/duration-feedback.test.ts | Tests the new C3 feedback and fixed decisions. | #21 |
 
 ### 4.4 The message, before and after
 
@@ -210,7 +210,7 @@ stdout | src/duration-feedback.test.ts > Week 13 fixed scenarios > C3: too_long
 | --- | --- |
 | Pull request URL | https://github.com/ullii04/se-practice/pull/22 |
 | Base ← compare | week-13 ← fix/duration-feedback |
-| Title | |
+| Title | Improve 121-minute feedback |
 | Issues linked | #20 and #21 |
 
 The description as it stands on GitHub, pasted:
@@ -340,7 +340,11 @@ The answer, unedited:
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-(paste here)
+* 6d2563d week-13: record test evidence and unmet review gates
+* d4d683f week-13: preserve baseline and feature test evidence
+* 4abb062 week-13: freeze Week 12 baseline and document setup
+* 9f77545 Update README.md
+* e109edb Initialize course repository
 ```
 
 ### 9.4 The evidence trace
