@@ -377,7 +377,19 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A1 | no test for 121 checks too_long and a message naming 120 - Issue #2's test (Part 4) |
+| E1 | no evidence/issues.png |
+| E2 | no evidence/before.png; no evidence/after.png |
+| E3 | no evidence/pr-....png |
+| L3 | section 3.1: link the issues: #20 in Issue #2's row, or #21 in Issue #1's; 3.2: what issues.png shows |
+| L4 | section 4.3: "app/src/duration-feedback.test.ts" is not a file in app/ |
+| L5 | section 5: 5.3: what before.png and after.png show |
+| L6 | section 6 needs: the description, pasted |
+| L7 | section 7.1 needs: the reviewer's GitHub username; 2+ substantive comments (5+ words) with your answer and what changed (found 0); one answer after **Decision:** - approve, request changes or reject; the reviewer's justification, 5+ words |
+| L8 | section 7.2 needs: the URL of the PR you reviewed; 2+ substantive comments (5+ words) with the author's answer (found 0); one answer after **Decision:** - approve, request changes or reject; your justification, 5+ words |
+| L9 | section 8.1: the prompt you sent; 8.1: the answer (50+ words); 8.2: 3+ complete findings: reviewer, finding, a file in app/ and its line, severity, classification, what you checked in 3+ words (found 0) |
+| L10 | section 9.2: forbidden must name production; 9.2: must return a branch |
+| L12 | section 9.4 needs: reviewer |
 
 ---
 
