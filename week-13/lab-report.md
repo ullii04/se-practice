@@ -307,28 +307,28 @@ The answer, unedited:
 What you sent, exactly (the deck's prompt, then the file list and test command you gave it):
 
 ```text
-(paste here)
+Draft a bounded background-agent task for a 121-minute validation test. Use an isolated feature branch and fictional test data only. Allow only repository inspection, focused edits and local tests. Return a diff, test output and a reviewable PR description. Require human approval before merge; do not deploy.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+Work in an isolated checkout of fix/duration-feedback. Read booking.ts and the relevant tests. Use fictional Room A-101 and pin the too_long code and feedback for a 121-minute request. Confirm that 120 minutes still works. Run only focused tests and the local Vitest suite. Return the diff, real output and a draft PR description. Stop for human review before any merge.
 ```
 
 ### 9.2 My background-agent task
 
 | | |
 | --- | --- |
-| Goal (the issue) | |
-| Allowed files | |
-| Allowed commands | |
-| Runtime limit | |
-| Sandbox | |
-| Forbidden | |
-| Must return | |
-| Human approval | |
-| Rollback | |
+| Goal (the issue) | #21: pin the 121-minute rejection and feedback. |
+| Allowed files | app/src/duration-feedback.test.ts; inspect app/src/booking.ts. |
+| Allowed commands | git status, git diff, local file reads, npx --no-install vitest run. |
+| Runtime limit | 10 minutes; stop if blocked. |
+| Sandbox | Isolated feature checkout, network disabled, fictional data. |
+| Forbidden | Credentials, dependency changes, push, merge and deploy. |
+| Must return | A diff, actual test output and a draft PR description. |
+| Human approval | A human reviewer must approve before merge. |
+| Rollback | Discard the isolated checkout or revert its focused commit after review. |
 
 ### 9.3 The merge gate
 
