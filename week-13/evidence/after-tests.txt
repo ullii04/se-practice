@@ -1,0 +1,54 @@
+
+ RUN  v3.2.4 /Users/elshibaiulzhalgas/Documents/Codex/2026-11-19/checked-with-the-instructor-yes-33/work/week13-build/week-13/app
+
+stdout | src/duration-feedback.test.ts > Week 13 fixed scenarios > C3: too_long
+121 minutes is too long: a booking can last at most 120 minutes. Choose 120 or less.
+
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C1: invalid_time 1ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C2: available 0ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C3: too_long 0ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C4: overlap 0ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C5: room_blocked 0ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C6: available 0ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C7: both bookings remain unchanged after C1–C6 0ms
+ ✓ src/duration-feedback.test.ts > Week 13 fixed scenarios > C3: 121 minutes is too_long and feedback gives the input, limit and remedy 0ms
+ ✓ src/booking.test.ts > canBook > T01: accepts a request touching the existing booking end 1ms
+ ✓ src/booking.test.ts > canBook > T02: rejects a start equal to now 0ms
+ ✓ src/booking.test.ts > canBook > R2 AC1: rejects availability when the current time is non-finite 0ms
+ ✓ src/booking.test.ts > canBook > T03: rejects equal start and end 0ms
+ ✓ src/booking.test.ts > canBook > T04: rejects an end earlier than the start 0ms
+ ✓ src/booking.test.ts > canBook > T05: rejects an end beyond minute 1440 0ms
+ ✓ src/booking.test.ts > canBook > T06: accepts a duration of exactly 120 minutes 0ms
+ ✓ src/booking.test.ts > canBook > T07: rejects a duration of 121 minutes 0ms
+ ✓ src/booking.test.ts > canBook > T08: accepts a request touching the existing booking start 0ms
+ ✓ src/booking.test.ts > canBook > T09: rejects a partial overlap 0ms
+ ✓ src/booking.test.ts > canBook > T10: rejects a request containing the existing booking 0ms
+ ✓ src/booking.test.ts > canBook > T11: rejects a request contained in the existing booking 0ms
+ ✓ src/booking.test.ts > canBook > T12: rejects an identical booking interval 0ms
+ ✓ src/booking.test.ts > canBook > T13: rejects an otherwise valid request when the room is blocked 0ms
+ ✓ src/booking.test.ts > canBook > T14: accepts a request when the bookings list is empty 0ms
+ ✓ src/booking.test.ts > canBook > AC5: returns true without saving or changing booking data 0ms
+ ✓ src/booking.test.ts > canBook > X1: accepts minute 1440 as the end boundary 0ms
+ ✓ src/booking.test.ts > canBook > X2: rejects an overlap with the second booking in the list 0ms
+ ✓ src/booking.test.ts > canBook > N1: rejects a negative start independently of the future rule 0ms
+ ✓ src/booking.test.ts > canBook > N2: rejects a start before now without booking conflicts 0ms
+ ✓ src/booking.test.ts > canBook > BUG-A: accepts a request touching bookings on both sides 0ms
+ ✓ src/booking.test.ts > canBook > BUG-B: an available non-touching request leaves bookings unchanged 0ms
+ ✓ src/explain.test.ts > Explain availability > E1 F1 F2: touching the prior booking is available and explained 2ms
+ ✓ src/explain.test.ts > Explain availability > E2 F2: overlapping slot is unavailable and the explanation mentions overlap 0ms
+ ✓ src/explain.test.ts > Explain availability > E3 F2: a blocked room is explained as blocked 0ms
+ ✓ src/explain.test.ts > Explain availability > E4 F2: a reversed interval receives the invalid-time explanation 0ms
+ ✓ src/explain.test.ts > Explain availability > E5 F2: a past slot receives the past-time explanation 0ms
+ ✓ src/explain.test.ts > Explain availability > E6 F3: rejects a blank room label before invoking the adapter 1ms
+ ✓ src/explain.test.ts > Explain availability > E7 F3: rejects a 500-character room label 0ms
+ ✓ src/explain.test.ts > Explain availability > E8 F4: unresolved adapter reaches fallback at the deadline 1ms
+ ✓ src/explain.test.ts > Explain availability > E9 F4: an adapter error returns the overlap fallback 0ms
+ ✓ src/explain.test.ts > V1 F2: contradictory output cannot override the explanation verdict 0ms
+ ✓ src/explain.test.ts > V2 F2: a wrong reason or an invented time uses the overlap fallback 0ms
+ ✓ src/explain.test.ts > V3 F3: rejects an array masquerading as a reason code before calling the adapter 0ms
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  05:57:26
+   Duration  212ms (transform 48ms, setup 0ms, collect 77ms, tests 9ms, environment 0ms, prepare 146ms)
+

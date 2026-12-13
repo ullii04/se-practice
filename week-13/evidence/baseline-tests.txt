@@ -1,0 +1,11 @@
+
+ RUN  v3.2.4 /Users/elshibaiulzhalgas/Documents/Codex/2026-11-19/checked-with-the-instructor-yes-33/work/week13-build/week-13/app
+
+ ✓ src/booking.test.ts (22 tests) 2ms
+ ✓ src/explain.test.ts (12 tests) 4ms
+
+ Test Files  2 passed (2)
+      Tests  34 passed (34)
+   Start at  05:56:50
+   Duration  232ms (transform 33ms, setup 0ms, collect 45ms, tests 6ms, environment 0ms, prepare 131ms)
+

@@ -1,0 +1,25 @@
+
+ RUN  v3.2.4 /Users/elshibaiulzhalgas/Documents/Codex/2026-11-19/checked-with-the-instructor-yes-33/work/week13-build/week-13/app
+
+stdout | src/duration-feedback.test.ts > Week 13 fixed scenarios > C3: too_long
+121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.
+
+ ✓ src/duration-feedback.test.ts (8 tests) 2ms
+ ✓ src/booking.test.ts (22 tests) 2ms
+ ✓ src/explain.test.ts (12 tests) 4ms
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  11:35:44
+   Duration  261ms (transform 50ms, setup 0ms, collect 77ms, tests 8ms, environment 0ms, prepare 92ms)
+
+
+ RUN  v3.2.4 /Users/elshibaiulzhalgas/Documents/Codex/2026-11-19/checked-with-the-instructor-yes-33/work/week13-build/week-13/app
+
+ ✓ src/duration-feedback.test.ts (8 tests | 7 skipped) 1ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 7 skipped (8)
+   Start at  11:35:44
+   Duration  174ms (transform 15ms, setup 0ms, collect 13ms, tests 1ms, environment 0ms, prepare 43ms)
+

@@ -1,0 +1,40 @@
+schema: 1
+week: "13"
+student:
+  name:
+  student_id:
+  github: ullii04
+assistant:
+  tool: Codex
+  model: not displayed
+project:
+  starting_point: week-12
+  baseline_commit: 4abb062
+  language: ts
+workflow:
+  issues: [20, 21]
+  pull_request: 22
+  reviewer: Assylbek-Uzakbayev
+  reviewed_pr: https://github.com/Assylbek-Uzakbayev/se-practice/pull/14
+  decision: no-merge
+counts:
+  cases_pass: 7
+  findings: 0
+  findings_confirmed: 0
+checker:
+  pass: 8
+  fail: 13
+  error: 0
+  commit: d73016b
+  known_fails: [A1, E1, E2, E3, L3, L4, L5, L6, L7, L8, L9, L10, L12]
+review_findings:
+  - 'C3: the recovery instruction now explicitly includes minutes.'
+  - 'C7: the test now performs the checks on a fresh booking list.'
+  - 'Human approval gate: technical approval was explicitly supplemental.'
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
