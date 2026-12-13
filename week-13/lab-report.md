@@ -392,3 +392,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      it is the student's own input. Issue #5's test now pins both the code and the limit." -->
 
 <!-- Write your reflection below this line -->
+
+This practice taught me that software engineering is not only about changing one line of text; it is also about making each step traceable and each result verifiable. For the 121-minute input, I clarified the 120-minute limit and explained what the user should do next. I used a regression test to confirm that the reason code and booking behavior stayed unchanged. Running the baseline and branch tests, linking the work to issues, and asking a classmate to review it helped reveal problems early. The merge gates showed me why a change should not be merged until its evidence and review are complete. AI review and background agents can be useful, but their suggestions still need human checking. I should report failed or incomplete tests honestly instead of hiding them. In future projects, I will keep changes focused, preserve evidence, respond to reviewer feedback, and merge only after the checks have passed
